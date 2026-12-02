@@ -1669,16 +1669,27 @@ function AdminBackoffice() {
               <span className="hidden sm:inline">Public Website</span>
               <ExternalLink className="size-3 text-[#86868B]" />
             </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+              aria-label={isLoggingOut ? "Signing out" : "Log out"}
+              title={isLoggingOut ? "Signing out" : "Log out"}
+              className="inline-flex min-h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-red-200 bg-white text-red-700 shadow-2xs transition-colors hover:bg-red-50 disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:px-3 lg:hidden"
+            >
+              <LogOut className="size-4 shrink-0" />
+              <span className="hidden sm:inline">{isLoggingOut ? "Signing out…" : "Log out"}</span>
+            </button>
           </div>
         </div>
 
       </header>
 
-      <div className="crm-workspace-shell mx-auto flex w-full max-w-[1720px] flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-start lg:gap-6 lg:px-8">
-        <aside className="crm-sidebar flex flex-col gap-3 lg:sticky lg:top-24 lg:h-[calc(100vh-7.5rem)] lg:w-60 lg:shrink-0">
+      <div className="crm-workspace-shell mx-auto flex w-full min-w-0 max-w-[1720px] flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-start lg:gap-6 lg:px-8">
+        <aside className="crm-sidebar flex w-full min-w-0 flex-col gap-3 lg:sticky lg:top-24 lg:h-[calc(100vh-7.5rem)] lg:w-60 lg:shrink-0">
           <nav
             aria-label="CRM sections"
-            className="crm-sidebar-nav grid grid-cols-1 gap-1.5 rounded-2xl border border-black/[0.06] bg-white p-2 shadow-xs sm:grid-cols-2 lg:flex lg:flex-col lg:overflow-visible"
+            className="crm-sidebar-nav grid grid-cols-2 gap-1.5 rounded-2xl border border-black/[0.06] bg-white p-2 shadow-xs sm:grid-cols-3 lg:flex lg:flex-col lg:overflow-visible"
           >
             {[
               { id: "crm", label: "Clients & CRM Pipeline", icon: Users, count: filteredClients.length },
@@ -1706,14 +1717,14 @@ function AdminBackoffice() {
                     setSelectedProductIds([]);
                     setSelectedBinIds([]);
                   }}
-                  className={`flex min-w-0 w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-xs font-medium transition-all lg:px-2 ${
+                  className={`flex min-h-11 min-w-0 w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-xs font-medium leading-tight transition-all sm:gap-3 sm:px-3 lg:min-h-0 lg:px-2 ${
                     isActive
                       ? "bg-[#1D1D1F] text-white shadow-xs"
                       : "text-[#6E6E73] hover:bg-[#F5F5F7] hover:text-[#1D1D1F]"
                   }`}
                 >
                   <Icon className={`size-4 shrink-0 ${isActive ? "text-white" : "text-[#86868B]"}`} />
-                  <span className="min-w-0 flex-1 truncate">{tab.label}</span>
+                  <span className="min-w-0 flex-1 whitespace-normal leading-tight lg:truncate lg:whitespace-nowrap">{tab.label}</span>
                   {tab.count !== undefined && (
                     <span
                       className={`min-w-6 shrink-0 rounded-full px-2 py-0.5 text-center text-[10px] ${
@@ -1733,7 +1744,7 @@ function AdminBackoffice() {
             type="button"
             onClick={handleLogout}
             disabled={isLoggingOut}
-            className="flex min-h-11 w-full items-center gap-3 rounded-xl border border-red-200 bg-white px-3 py-3 text-left text-xs font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-wait disabled:opacity-60 lg:mt-auto"
+            className="hidden min-h-11 w-full items-center gap-3 rounded-xl border border-red-200 bg-white px-3 py-3 text-left text-xs font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-wait disabled:opacity-60 lg:mt-auto lg:flex"
           >
             <LogOut className="size-4 shrink-0" />
             <span>{isLoggingOut ? "Signing out…" : "Log out"}</span>
@@ -3527,7 +3538,7 @@ function AdminBackoffice() {
               </form>
             ) : (
               <>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-xl font-semibold tracking-tight text-[#1D1D1F]">
                   Machinery & Catalogue Inventory
@@ -3537,22 +3548,22 @@ function AdminBackoffice() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <div className="relative">
+              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:items-center lg:w-auto">
+                <div className="relative col-span-2 min-w-0 sm:col-span-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-[#86868B]" />
                   <input
                     type="text"
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
                     placeholder="Search model, throughput, SKU..."
-                    className="h-9 w-48 sm:w-64 rounded-full border border-black/[0.08] bg-white pl-9 pr-3 text-xs text-[#1D1D1F] placeholder-[#86868B] shadow-2xs focus:outline-none"
+                    className="h-9 w-full rounded-full border border-black/[0.08] bg-white pl-9 pr-3 text-xs text-[#1D1D1F] placeholder-[#86868B] shadow-2xs focus:outline-none sm:w-64"
                   />
                 </div>
 
                 <select
                   value={productCategoryFilter}
                   onChange={(e) => setProductCategoryFilter(e.target.value)}
-                  className="h-9 rounded-full border border-black/[0.08] bg-white px-3 text-xs text-[#1D1D1F] shadow-2xs focus:outline-none"
+                  className="col-span-2 h-9 w-full rounded-full border border-black/[0.08] bg-white px-3 text-xs text-[#1D1D1F] shadow-2xs focus:outline-none sm:col-span-1 sm:w-auto"
                 >
                   <option value="all">All Divisions</option>
                   <option value="mining">Mining</option>
@@ -3564,14 +3575,14 @@ function AdminBackoffice() {
 
                 <button
                   onClick={() => setShowAddProductModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1D1D1F] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-black transition-all active:scale-95"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D1D1F] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all hover:bg-black active:scale-95 sm:w-auto"
                 >
                   <Plus className="size-3.5" />
                   <span>Add Machine</span>
                 </button>
                 <button
                   onClick={() => setActiveTab("recycle")}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#1D1D1F] shadow-2xs hover:bg-[#F5F5F7]"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#1D1D1F] shadow-2xs hover:bg-[#F5F5F7] sm:w-auto"
                   title="Open recycle bin"
                 >
                   <Recycle className="size-3.5 text-[#6E6E73]" />
