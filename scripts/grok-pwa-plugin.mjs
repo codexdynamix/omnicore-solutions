@@ -15,6 +15,7 @@ import {
   isInstallQuery,
   renderInstallPageHtml,
   renderWebManifest,
+  shouldInjectGrokPwaHead,
   snapshotOgIdentity,
 } from "./grok-pwa-shared.mjs";
 
@@ -85,6 +86,8 @@ function serveGrokPwa(middlewares) {
  * this wrapper gzipped bytes, which must pass through untouched.
  */
 function wrapHtmlResponses(middlewares, cwd) {
+  if (!shouldInjectGrokPwaHead()) return;
+
   middlewares.use((req, res, next) => {
     const rawUrl = req.url ?? "";
     const pathOnly = rawUrl.split("?", 1)[0] ?? "";
@@ -166,6 +169,7 @@ export function grokPwaPlugin() {
       return `export const grokOgIdentity = ${JSON.stringify(snapshotOgIdentity(root))};`;
     },
     transformIndexHtml(html) {
+      if (!shouldInjectGrokPwaHead()) return html;
       return injectGrokPwaHead(html, {
         host: process.env.VITE_PUBLIC_HOSTNAME ?? "",
         cwd: root,

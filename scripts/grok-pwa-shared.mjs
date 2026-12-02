@@ -136,6 +136,10 @@ export function isDocumentPath(pathname) {
   );
 }
 
+export function shouldInjectGrokPwaHead() {
+  return process.env.HOSTINGER_STATIC_PRERENDER !== "1";
+}
+
 export function acceptsHtml(accept) {
   const value = String(accept ?? "");
   return value === "" || value.includes("text/html") || value.includes("*/*");

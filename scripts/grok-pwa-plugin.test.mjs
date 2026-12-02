@@ -17,7 +17,7 @@ import {
   snapshotOgIdentity,
   stripInstallParams,
 } from "./grok-pwa-shared.mjs";
-import { renderInstallPage } from "./grok-pwa-plugin.mjs";
+import { grokPwaPlugin, renderInstallPage } from "./grok-pwa-plugin.mjs";
 
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -27,6 +27,27 @@ test("injects before </head>", () => {
   assert.match(out, /apple-touch-icon/);
   assert.match(out, /grok-app-builder\/extensions\.js/);
   assert.ok(out.indexOf("manifest") < out.indexOf("</head>"));
+});
+
+test("preserves React-managed head during Hostinger static prerendering", () => {
+  const previous = process.env.HOSTINGER_STATIC_PRERENDER;
+  const html = '<html><head><title>Omnicore</title><meta property="og:title" content="Omnicore"></head></html>';
+  process.env.HOSTINGER_STATIC_PRERENDER = "1";
+
+  try {
+    const plugin = grokPwaPlugin();
+    assert.equal(plugin.transformIndexHtml(html), html);
+
+    let middlewareCount = 0;
+    const after = plugin.configurePreviewServer({
+      middlewares: { use() { middlewareCount += 1; } },
+    });
+    after();
+    assert.equal(middlewareCount, 1);
+  } finally {
+    if (previous === undefined) delete process.env.HOSTINGER_STATIC_PRERENDER;
+    else process.env.HOSTINGER_STATIC_PRERENDER = previous;
+  }
 });
 
 test("injects the extensions script without a project id", () => {

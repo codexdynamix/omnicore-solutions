@@ -23,6 +23,7 @@ import {
   isInstallQuery,
   renderInstallPageHtml,
   renderWebManifest,
+  shouldInjectGrokPwaHead,
 } from "../../scripts/grok-pwa-shared.mjs";
 
 interface GrokPwaEvent {
@@ -96,7 +97,7 @@ export default async function grokPwaMiddleware(
     });
   }
 
-  if (!isDocumentPath(path)) return next();
+  if (!shouldInjectGrokPwaHead() || !isDocumentPath(path)) return next();
 
   const result = await next();
   if (

@@ -157,6 +157,7 @@ async function ensureLocalServer() {
   ], {
     stdio: "ignore",
     detached: true,
+    env: { ...process.env, HOSTINGER_STATIC_PRERENDER: "1" },
   });
 
   try {
