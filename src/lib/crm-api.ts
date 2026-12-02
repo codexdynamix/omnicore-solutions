@@ -1,5 +1,18 @@
 export type CRMApiResult = { ok: boolean; error?: string };
 
+export type PublicQuoteLead = {
+  name: string;
+  company: string;
+  phone: string;
+  service: string;
+  machine: string;
+  intent: "Buy" | "Hire";
+  capacity: string;
+  location: string;
+  expectedDate: string;
+  message: string;
+};
+
 async function request(path: string, options: RequestInit = {}): Promise<any> {
   const response = await fetch(path, {
     ...options,
@@ -9,6 +22,16 @@ async function request(path: string, options: RequestInit = {}): Promise<any> {
   const data = await response.json().catch(() => ({ ok: false, error: "Invalid server response" }));
   if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
   return data;
+}
+
+function isCRMApiResult(value: unknown): value is CRMApiResult {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "ok" in value &&
+    typeof value.ok === "boolean" &&
+    (!("error" in value) || typeof value.error === "string")
+  );
 }
 
 export const crmApi = {
@@ -25,4 +48,14 @@ export const crmApi = {
   saveRecycle: (items: unknown[]) => request("/api/crm.php?action=save-recycle", { method: "POST", body: JSON.stringify({ items }) }),
   saveProfile: (profile: unknown) => request("/api/crm.php?action=save-profile", { method: "POST", body: JSON.stringify({ profile }) }),
   saveSiteCopy: (copy: unknown) => request("/api/crm.php?action=save-site-copy", { method: "POST", body: JSON.stringify({ copy }) }),
+  submitPublicLead: async (lead: PublicQuoteLead): Promise<CRMApiResult> => {
+    const result: unknown = await request("/api/leads.php", {
+      method: "POST",
+      body: JSON.stringify(lead),
+    });
+    if (!isCRMApiResult(result)) {
+      throw new Error("The quote desk returned an invalid response.");
+    }
+    return result;
+  },
 };

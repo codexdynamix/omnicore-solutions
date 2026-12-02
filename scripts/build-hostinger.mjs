@@ -49,7 +49,7 @@ if (existsSync(publicDir)) {
 // 5. Deploy the PHP API at the URL path used by the frontend
 const apiSourceDir = resolve("server", "api");
 const apiDestDir = join(distDir, "api");
-for (const file of ["auth.php", "common.php", "crm.php"]) {
+for (const file of ["auth.php", "common.php", "crm.php", "leads.php"]) {
   if (!existsSync(join(apiSourceDir, file))) {
     throw new Error(`Required PHP API file is missing: ${join(apiSourceDir, file)}`);
   }

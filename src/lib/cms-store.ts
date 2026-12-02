@@ -145,7 +145,8 @@ export const defaultSiteCopy: SiteCopyContent = {
   shortName: initialSite.shortName,
   tagline: initialSite.tagline,
   foundedYear: "2024",
-  companyReg: "Harare Industrial & Mining Machinery Supplier",
+  companyReg:
+    "Machinery, hardware, steel and iron, industrial inputs, plant hire and on-site support across Zimbabwe.",
 
   // Hero Section
   heroBadge: "Cranborne yard · 115 Chiremba Road, Harare",
@@ -181,7 +182,7 @@ export const defaultSiteCopy: SiteCopyContent = {
   secondaryPhone: initialSite.phoneAltDisplay,
   secondaryPhoneTel: initialSite.phoneAltTel,
   whatsappNumber: initialSite.whatsappNumber,
-  whatsappMessage: "Hello Omnicore Harare Desk — I would like an equipment quote.",
+  whatsappMessage: "Hello Omnicore Harare Desk — I would like a quote.",
   email: initialSite.email,
   salesEmail: "sales@omnicoresolutions.co.zw",
 
@@ -233,8 +234,8 @@ export const defaultSiteCopy: SiteCopyContent = {
 
   // Footer & Compliance
   footerAbout:
-    "Direct supply, equipment hire, and on-site plant commissioning from Cranborne, Harare — delivering to claims, farms and project sites nationwide.",
-  footerCopyright: `© ${new Date().getFullYear()} Omnicore Solutions. All rights reserved. Machinery & Plant Zimbabwe · Cranborne, Harare`,
+    "Mining and farming machinery, construction hardware, steel and iron products, industrial machinery, chemicals and industrial inputs, plus machinery hire across Zimbabwe.",
+  footerCopyright: `© ${new Date().getFullYear()} Omnicore Solutions. All rights reserved. Mining · Construction · Farming · Industrial Supply · Zimbabwe`,
 };
 
 export const defaultCRMClients: CRMClient[] = [];
@@ -360,7 +361,30 @@ export function getStoredSiteCopy(): SiteCopyContent {
     const raw = localStorage.getItem(STORAGE_KEY_SITE_COPY);
     if (!raw) return defaultSiteCopy;
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? { ...defaultSiteCopy, ...parsed } : defaultSiteCopy;
+    if (!parsed || typeof parsed !== "object") return defaultSiteCopy;
+
+    const copy = { ...defaultSiteCopy, ...parsed };
+    if (copy.companyReg === "Harare Industrial & Mining Machinery Supplier") {
+      copy.companyReg = defaultSiteCopy.companyReg;
+    }
+    if (
+      copy.footerAbout ===
+      "Direct supply, equipment hire, and on-site plant commissioning from Cranborne, Harare — delivering to claims, farms and project sites nationwide."
+    ) {
+      copy.footerAbout = defaultSiteCopy.footerAbout;
+    }
+    if (
+      typeof copy.footerCopyright === "string" &&
+      /^© \d{4} Omnicore Solutions\. All rights reserved\. Machinery & Plant Zimbabwe · Cranborne, Harare$/.test(
+        copy.footerCopyright,
+      )
+    ) {
+      copy.footerCopyright = defaultSiteCopy.footerCopyright;
+    }
+    if (copy.whatsappMessage === "Hello Omnicore Harare Desk — I would like an equipment quote.") {
+      copy.whatsappMessage = defaultSiteCopy.whatsappMessage;
+    }
+    return copy;
   } catch {
     return defaultSiteCopy;
   }
@@ -392,12 +416,13 @@ export function resetStoredSiteCopy(): SiteCopyContent | null {
 }
 
 export function useSiteCopy(): SiteCopyContent {
-  const [copy, setCopy] = useState<SiteCopyContent>(getStoredSiteCopy);
+  const [copy, setCopy] = useState<SiteCopyContent>(defaultSiteCopy);
 
   useEffect(() => {
     function onUpdate() {
       setCopy(getStoredSiteCopy());
     }
+    onUpdate();
     window.addEventListener("omnicore-copy-updated", onUpdate);
     return () => {
       window.removeEventListener("omnicore-copy-updated", onUpdate);

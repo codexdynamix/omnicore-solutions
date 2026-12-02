@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { services, whatsappUrl } from "@/data/site";
 import { WhatsAppBadge, WhatsAppIcon } from "@/components/ui/official-badges";
-import { addInboundLeadToCRM } from "@/lib/cms-store";
+import { crmApi, type PublicQuoteLead } from "@/lib/crm-api";
 
 const intents = ["Buy", "Hire"] as const;
 
@@ -17,7 +17,8 @@ type QuoteFormProps = {
 export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
   const [sent, setSent] = useState(false);
   const [waUrl, setWaUrl] = useState("");
-  const [selectedIntent, setSelectedIntent] = useState<string>("Buy");
+  const [crmSaved, setCrmSaved] = useState(false);
+  const [selectedIntent, setSelectedIntent] = useState<(typeof intents)[number]>("Buy");
   const [selectedService, setSelectedService] = useState<string>(defaultService);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
@@ -26,11 +27,10 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
     event.preventDefault();
     if (isSubmitting) return;
     const form = new FormData(event.currentTarget);
-    const payload = {
+    const payload: PublicQuoteLead = {
       name: String(form.get("name") ?? "").trim(),
       company: String(form.get("company") ?? "").trim(),
       phone: String(form.get("phone") ?? "").trim(),
-      email: String(form.get("email") ?? "").trim(),
       service: selectedService || String(form.get("service") ?? "").trim(),
       machine: String(form.get("machine") ?? "").trim(),
       intent: selectedIntent,
@@ -38,38 +38,28 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
       message: String(form.get("message") ?? "").trim(),
       location: String(form.get("location") ?? "").trim(),
       expectedDate: String(form.get("expectedDate") ?? "").trim(),
-      at: new Date().toISOString(),
     };
-
-    try {
-      localStorage.setItem("omnicore-last-quote", JSON.stringify(payload));
-    } catch {
-      // The CRM submission below remains authoritative when browser storage is unavailable.
-    }
 
     setIsSubmitting(true);
     setSubmissionError("");
+    setCrmSaved(false);
     try {
-      const result = await addInboundLeadToCRM({
+      const result = await crmApi.submitPublicLead({
         name: payload.name,
+        company: payload.company,
         phone: payload.phone,
-        email: payload.email,
         service: payload.service || payload.machine,
+        machine: payload.machine,
         intent: payload.intent,
-        message: [
-          payload.company ? `Company: ${payload.company}` : "",
-          `Machine or product: ${payload.machine}`,
-          `Required capacity/output: ${payload.capacity}`,
-          `Expected date: ${payload.expectedDate || "To be confirmed"}`,
-          payload.message ? `Additional requirements: ${payload.message}` : "",
-        ]
-          .filter(Boolean)
-          .join("\n"),
+        capacity: payload.capacity,
         location: payload.location,
+        expectedDate: payload.expectedDate,
+        message: payload.message,
       });
-      if (!result.success) {
-        setSubmissionError(result.error || "We couldn't save your request. Please try again.");
+      if (!result.ok) {
+        throw new Error(result.error || "We couldn't save your request. Please try again.");
       }
+      setCrmSaved(true);
     } catch (error) {
       setSubmissionError(error instanceof Error ? error.message : "We couldn't save your request. Please try again.");
     } finally {
@@ -104,13 +94,15 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
           <Check className="size-5" />
         </div>
         <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#1d1d1f]">
-          Ready to send on WhatsApp
+          {crmSaved ? "Request saved. Send it on WhatsApp" : "Send your request via WhatsApp"}
         </h3>
         <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
-          Your request is ready. Launch WhatsApp to share it with the Cranborne desk.
+          {crmSaved
+            ? "Your request has been recorded by the quote desk. Continue to WhatsApp to send the same details to the Cranborne desk."
+            : "Your request was not saved to the quote desk. You can still send the details directly through WhatsApp."}
         </p>
         {submissionError && (
-          <p role="status" className="mt-3 text-xs text-amber-700">
+          <p role="alert" className="mt-3 text-xs text-amber-700">
             {submissionError}
           </p>
         )}
@@ -147,7 +139,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
             Request a quote
           </h2>
           <p className="mt-0.5 text-xs text-[#86868b]">
-            Submit to prepare a WhatsApp message. This development version keeps its draft only in this browser.
+            Submit to save your enquiry with the quote desk and prepare a WhatsApp message.
           </p>
         </div>
         <WhatsAppBadge compact label="Live Desk" />

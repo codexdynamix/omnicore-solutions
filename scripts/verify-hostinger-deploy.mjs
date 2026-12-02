@@ -42,8 +42,28 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
       throw new Error("PHP auth API did not return the expected unauthenticated response.");
     }
 
+    const leadResponse = await fetch(new URL("/api/leads.php", baseUrl), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+    const leadContentType = leadResponse.headers.get("content-type") ?? "";
+    if (leadResponse.status !== 422 || !leadContentType.includes("application/json")) {
+      const body = await leadResponse.text();
+      throw new Error(
+        `Public quote API check returned HTTP ${leadResponse.status} (${leadContentType}): ${body.slice(0, 200)}`,
+      );
+    }
+
+    const leadPayload = await leadResponse.json();
+    if (leadPayload.ok !== false || typeof leadPayload.error !== "string") {
+      throw new Error("Public quote API did not validate an incomplete enquiry as expected.");
+    }
+
     console.log(
-      `Hostinger is serving commit ${expectedCommit}; PHP auth API returned JSON as expected.`,
+      `Hostinger is serving commit ${expectedCommit}; PHP auth and public quote APIs returned expected JSON.`,
     );
     verified = true;
     break;

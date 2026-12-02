@@ -15,6 +15,7 @@ function ensure_schema(): void {
 "CREATE TABLE IF NOT EXISTS site_copy (id TINYINT PRIMARY KEY,content_json LONGTEXT,updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
 "CREATE TABLE IF NOT EXISTS password_resets (id VARCHAR(36) PRIMARY KEY,email VARCHAR(190) NOT NULL,code_hash VARCHAR(255) NOT NULL,expires_at DATETIME NOT NULL,used_at DATETIME NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
   ]; foreach($sqls as $sql) db()->exec($sql);
+  db()->exec("CREATE TABLE IF NOT EXISTS public_quote_rate_limits (ip_hash CHAR(64) PRIMARY KEY, window_started_at DATETIME NOT NULL, request_count SMALLINT UNSIGNED NOT NULL DEFAULT 0, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 }
 function ensure_admin(): void { ensure_schema(); $pdo=db(); $stmt=$pdo->prepare('SELECT id FROM admin_users WHERE email=? LIMIT 1'); $stmt->execute([ADMIN_EMAIL]); if(!$stmt->fetch()){ $id=bin2hex(random_bytes(16)); $hash=password_hash(ADMIN_PASSWORD,PASSWORD_DEFAULT); $insert=$pdo->prepare('INSERT INTO admin_users (id,email,password_hash,full_name,role) VALUES (?,?,?,?,?)'); $insert->execute([$id,ADMIN_EMAIL,$hash,'CRM Administrator','Administrator']); } }
 function require_admin(): void { if(empty($_SESSION['admin_id'])) json_response(['ok'=>false,'error'=>'Unauthorized'],401); }

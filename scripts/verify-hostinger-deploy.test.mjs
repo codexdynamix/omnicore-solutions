@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import test from "node:test";
 
-test("deployment verification requires the expected commit and a working PHP API", async (t) => {
+test("deployment verification requires the expected commit and working PHP APIs", async (t) => {
   const expectedCommit = "0123456789abcdef0123456789abcdef01234567";
   const server = createServer((request, response) => {
     if (request.url === "/deploy-version.json") {
@@ -16,6 +16,12 @@ test("deployment verification requires the expected commit and a working PHP API
     if (request.url === "/api/auth.php?action=me") {
       response.writeHead(401, { "Content-Type": "application/json; charset=utf-8" });
       response.end(JSON.stringify({ ok: false, error: "Unauthorized" }));
+      return;
+    }
+
+    if (request.url === "/api/leads.php" && request.method === "POST") {
+      response.writeHead(422, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ ok: false, error: "Complete the required quote fields." }));
       return;
     }
 
@@ -50,4 +56,5 @@ test("deployment verification requires the expected commit and a working PHP API
 
   assert.equal(exitCode, 0, stderr);
   assert.match(stdout, new RegExp(`serving commit ${expectedCommit}`));
+  assert.match(stdout, /public quote APIs returned expected JSON/);
 });
