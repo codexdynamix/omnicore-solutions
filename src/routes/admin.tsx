@@ -5949,10 +5949,10 @@ function AdminBackoffice() {
               </div>
 
               {/* Secondary Filter Row: Status, Province, Category, Sorting, Items per Page */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-black/[0.04] text-xs">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-col gap-3 pt-2 border-t border-black/[0.04] text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <div className="grid w-full min-w-0 grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                   {/* Status Dropdown */}
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex w-full min-w-0 items-center gap-1.5 sm:w-auto">
                     <span className="text-[#86868B] font-medium text-[11px]">Status:</span>
                     <select
                       value={deploymentStatusFilter}
@@ -5960,7 +5960,7 @@ function AdminBackoffice() {
                         setDeploymentStatusFilter(e.target.value);
                         setDeploymentPage(1);
                       }}
-                      className="h-7.5 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none"
+                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none sm:flex-none"
                     >
                       <option value="all">All Statuses ({deploymentsList.length})</option>
                       <option value="Active on Site">Active on Site ({deploymentsList.filter((d) => d.status === "Active on Site").length})</option>
@@ -5972,7 +5972,7 @@ function AdminBackoffice() {
                   </div>
 
                   {/* Province Filter */}
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex w-full min-w-0 items-center gap-1.5 sm:w-auto">
                     <span className="text-[#86868B] font-medium text-[11px]">Province:</span>
                     <select
                       value={deploymentProvinceFilter}
@@ -5980,7 +5980,7 @@ function AdminBackoffice() {
                         setDeploymentProvinceFilter(e.target.value);
                         setDeploymentPage(1);
                       }}
-                      className="h-7.5 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none"
+                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none sm:flex-none"
                     >
                       <option value="all">All Zimbabwe</option>
                       {PROVINCES.filter((p) => p !== "All Zimbabwe").map((prov) => (
@@ -5992,7 +5992,7 @@ function AdminBackoffice() {
                   </div>
 
                   {/* Category Filter */}
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex w-full min-w-0 items-center gap-1.5 sm:w-auto">
                     <span className="text-[#86868B] font-medium text-[11px]">Division:</span>
                     <select
                       value={deploymentCategoryFilter}
@@ -6000,7 +6000,7 @@ function AdminBackoffice() {
                         setDeploymentCategoryFilter(e.target.value);
                         setDeploymentPage(1);
                       }}
-                      className="h-7.5 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none"
+                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none sm:flex-none"
                     >
                       <option value="all">All Divisions</option>
                       <option value="hire">Plant Hire</option>
