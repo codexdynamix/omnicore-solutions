@@ -21,14 +21,14 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-semibold tracking-wider text-[#1d1d1f] uppercase">
-              Harare Machinery Desk · {copy.yardAddressLine2 || "Cranborne Yard"}
+              Omnicore Solutions · {copy.yardAddressLine2 || "Cranborne Yard"}
             </p>
             <p className="mt-0.5 text-xs text-[#86868b]">
-              {copy.companyReg || "Direct supply, plant hire, and on-site commissioning across Zimbabwe."}
+              {copy.companyReg || "Machinery, hardware, steel and iron, industrial inputs, plant hire and on-site support across Zimbabwe."}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <a href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent(copy.whatsappMessage || "Hello Omnicore — I need a machinery quote.")}`}>
+            <a href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent(copy.whatsappMessage || "Hello Omnicore — I need a quote.")}`}>
               <WhatsAppBadge label={`WhatsApp ${phoneDisplay}`} />
             </a>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
@@ -56,7 +56,7 @@ export function SiteFooter() {
           </Link>
           <p className="mt-3 text-xs leading-relaxed text-[#86868b]">
             {copy.footerAbout ||
-              "Direct supply, equipment hire, and on-site plant commissioning from Cranborne, Harare — delivering to claims, farms and project sites nationwide."}
+              "Mining and farming machinery, construction hardware, steel and iron products, industrial machinery, chemicals and industrial inputs, plus machinery hire across Zimbabwe."}
           </p>
           <div className="mt-4 flex items-center gap-3 text-xs">
             <a
@@ -82,7 +82,7 @@ export function SiteFooter() {
         {/* Divisions */}
         <div>
           <p className="text-xs font-semibold tracking-wider text-[#1d1d1f] uppercase">
-            Specialized Divisions
+            Divisions & Hire
           </p>
           <ul className="mt-3 space-y-2 text-xs">
             {services.map((service) => (
@@ -102,7 +102,7 @@ export function SiteFooter() {
         {/* Navigation */}
         <div>
           <p className="text-xs font-semibold tracking-wider text-[#1d1d1f] uppercase">
-            Machinery & Fleet
+            Resources & Services
           </p>
           <ul className="mt-3 space-y-2 text-xs">
             <li>
@@ -116,7 +116,7 @@ export function SiteFooter() {
                 params={{ slug: "hire" }}
                 className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors"
               >
-                Excavator & Plant Hire Rates
+                Machinery Hire & Booking Terms
               </Link>
             </li>
             <li>
@@ -126,12 +126,12 @@ export function SiteFooter() {
             </li>
             <li>
               <Link to="/insights" className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors">
-                Field Economics & Guides
+                Knowledge Centre & Buying Guides
               </Link>
             </li>
             <li>
               <Link to="/quote" className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors">
-                Request Tender Rate
+                Request a Quote
               </Link>
             </li>
           </ul>
