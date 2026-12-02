@@ -6012,12 +6012,12 @@ function AdminBackoffice() {
                   </div>
 
                   {/* Sort Order */}
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex w-full min-w-0 items-center gap-1.5 sm:w-auto">
                     <span className="text-[#86868B] font-medium text-[11px]">Sort:</span>
                     <select
                       value={deploymentSortBy}
                       onChange={(e) => setDeploymentSortBy(e.target.value as any)}
-                      className="h-7.5 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none"
+                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-black/[0.08] bg-white px-2 text-xs font-medium text-[#1D1D1F] focus:outline-none sm:flex-none"
                     >
                       <option value="return-soon">Return Date (Soonest first)</option>
                       <option value="newest">Newest Contract</option>
