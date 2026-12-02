@@ -51,7 +51,7 @@ $phoneDigits = preg_match_all('/[0-9]/', $phone);
 if (
   $phoneDigits === false ||
   $phoneDigits < 7 ||
-  preg_match('/^[0-9+().\-\s]+$/', $phone) !== 1
+  preg_match('/^\+?[0-9().\-\s]+$/', $phone) !== 1
 ) {
   $errors[] = 'Enter a valid WhatsApp number.';
 }
