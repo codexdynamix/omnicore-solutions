@@ -1415,12 +1415,13 @@ function AdminBackoffice() {
   }, [deploymentSearch, deploymentStatusFilter, deploymentProvinceFilter, deploymentCategoryFilter, deploymentPageSize]);
 
   const deploymentMetrics = useMemo(() => {
-    const total = deploymentsList.length;
+    const total = deploymentsList.filter((d) => d.status !== "Returned to Cranborne Yard").length;
     const activeOnSite = deploymentsList.filter((d) => d.status === "Active on Site").length;
     const scheduled = deploymentsList.filter((d) => d.status === "Scheduled Mobilization").length;
     const demobilizingOrService = deploymentsList.filter(
       (d) => d.status === "Demobilizing / In Transit" || d.status === "Routine Service / Standby"
     ).length;
+    const fleetOut = activeOnSite + demobilizingOrService;
     const returnedYard = deploymentsList.filter((d) => d.status === "Returned to Cranborne Yard").length;
     const totalDailyRunRate = deploymentsList
       .filter((d) => d.status === "Active on Site")
@@ -1428,6 +1429,7 @@ function AdminBackoffice() {
 
     return {
       total,
+      fleetOut,
       activeOnSite,
       scheduled,
       demobilizingOrService,
@@ -5787,7 +5789,7 @@ function AdminBackoffice() {
                     Active Plant Hire Deployments
                   </h2>
                   <span className="rounded-full bg-black/[0.05] px-2.5 py-0.5 text-xs font-semibold text-[#1D1D1F]">
-                    {deploymentsList.length} Units
+                    {deploymentMetrics.total} Units
                   </span>
                   {filteredDeployments.length !== deploymentsList.length && (
                     <span className="rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 px-2 py-0.5 text-[11px] font-medium">
@@ -5829,7 +5831,7 @@ function AdminBackoffice() {
                   Total Fleet Out
                 </span>
                 <div className="mt-1 flex items-baseline gap-2">
-                  <span className="text-2xl font-bold text-[#1D1D1F]">{deploymentMetrics.total}</span>
+                  <span className="text-2xl font-bold text-[#1D1D1F]">{deploymentMetrics.fleetOut}</span>
                   <span className="text-[11px] text-[#86868B]">machines</span>
                 </div>
               </div>
