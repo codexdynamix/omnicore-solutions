@@ -30,7 +30,7 @@ function ServicesIndex() {
           Divisions · Harare Cranborne Desk
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] sm:text-5xl">
-          Six specialist business divisions. A dedicated hire service.
+          Five specialist business divisions, plus a dedicated machinery hire service.
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6e6e73]">
           Mining, construction and hardware, farming, industrial machinery, and chemicals and industrial inputs — with a dedicated machinery hire service. Enquire from Cranborne for current stock, specifications and nationwide delivery.
