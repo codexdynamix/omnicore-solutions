@@ -4216,7 +4216,7 @@ function AdminBackoffice() {
                 { id: "yard", label: "Yard, Facility & Delivery", count: 8 },
                 { id: "contact", label: "Contact Channels & Hotlines", count: 10 },
                 { id: "hours", label: "Hours, Warranties & Terms", count: 10 },
-                { id: "divisions", label: "Business Divisions (6)", count: 6 },
+                { id: "divisions", label: "Divisions & Hire (6 pages)", count: 6 },
                 { id: "hire", label: "Machinery Hire", count: 7 },
                 { id: "knowledge", label: "Knowledge Centre", count: 6 },
                 { id: "about", label: "About & Corporate Pillars", count: 8 },

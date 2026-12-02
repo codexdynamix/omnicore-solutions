@@ -87,7 +87,7 @@ export function SiteContentManager({ copy, category, searchActive, onChange }: P
           <div className="mb-5 border-b border-black/[0.05] pb-4">
             <h3 className="text-base font-semibold text-[#1D1D1F]">Business division pages</h3>
             <p className="mt-1 text-xs leading-relaxed text-[#6E6E73]">
-              Edit all six public division pages, including Chemicals & Industrial Inputs. Route slugs stay fixed so existing page links continue to work.
+              Edit five business divisions and the separate machinery-hire page. Route slugs stay fixed so existing page links continue to work.
             </p>
           </div>
           <div className="space-y-3">
