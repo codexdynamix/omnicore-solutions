@@ -672,7 +672,7 @@ export function getStoredDeployments(): DeploymentRecord[] {
     const raw = localStorage.getItem(STORAGE_KEY_DEPLOYMENTS);
     if (!raw) return DEFAULT_DEPLOYMENTS;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((deployment) => !/^DEP-(0[1-9]|1[0-2])$/.test(deployment.id)) : DEFAULT_DEPLOYMENTS;
+    return Array.isArray(parsed) ? parsed : DEFAULT_DEPLOYMENTS;
   } catch {
     return DEFAULT_DEPLOYMENTS;
   }
