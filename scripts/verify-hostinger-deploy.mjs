@@ -75,7 +75,12 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
     }
 
     const copyPayload = await copyResponse.json();
-    if (copyPayload.ok !== true || !copyPayload.copy || typeof copyPayload.copy !== "object") {
+    if (
+      copyPayload.ok !== true ||
+      !copyPayload.copy ||
+      typeof copyPayload.copy !== "object" ||
+      Array.isArray(copyPayload.copy)
+    ) {
       throw new Error("Published content API did not return a public content object.");
     }
 
