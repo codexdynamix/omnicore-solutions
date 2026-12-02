@@ -1,11 +1,12 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { services, whatsappUrl } from "@/data/site";
+import { whatsappUrl } from "@/data/site";
 import { WhatsAppBadge, WhatsAppIcon } from "@/components/ui/official-badges";
 import { crmApi, type PublicQuoteLead } from "@/lib/crm-api";
+import { useSiteCopy } from "@/lib/cms-store";
 
 const intents = ["Buy", "Hire"] as const;
 
@@ -15,6 +16,7 @@ type QuoteFormProps = {
 };
 
 export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
+  const { divisions } = useSiteCopy();
   const [sent, setSent] = useState(false);
   const [waUrl, setWaUrl] = useState("");
   const [crmSaved, setCrmSaved] = useState(false);
@@ -22,6 +24,13 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
   const [selectedService, setSelectedService] = useState<string>(defaultService);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
+
+  useEffect(() => {
+    setSelectedService((current) => {
+      if (divisions.some((division) => division.title === current)) return current;
+      return divisions.find((division) => division.title === defaultService || division.slug === defaultService)?.title ?? "";
+    });
+  }, [defaultService, divisions]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -234,7 +243,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
             className="flex h-10 w-full rounded-xl border border-black/[0.08] bg-[#fbfbfd] px-3 text-xs text-[#1d1d1f] focus:border-[#0071e3] focus:outline-hidden"
           >
             <option value="">Select a division...</option>
-            {services.map((service) => (
+            {divisions.map((service) => (
               <option key={service.slug} value={service.title}>
                 {service.title}
               </option>

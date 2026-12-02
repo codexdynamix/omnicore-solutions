@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MediaImage } from "@/components/media-image";
-import { insights } from "@/data/site";
 import { ArrowRight } from "lucide-react";
+import { useSiteCopy } from "@/lib/cms-store";
 
 export const Route = createFileRoute("/insights/")({
   head: () => ({
@@ -18,24 +18,26 @@ export const Route = createFileRoute("/insights/")({
 });
 
 function InsightsIndex() {
+  const copy = useSiteCopy();
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
       {/* Header */}
       <div className="flex flex-col gap-2">
         <p className="text-xs font-semibold tracking-wider text-[#86868b] uppercase">
-          Knowledge Centre · Machinery Buying Guides
+          {copy.knowledgeCentre.eyebrow}
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] sm:text-5xl">
-          Make a better equipment decision.
+          {copy.knowledgeCentre.headline}
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6e6e73]">
-          Practical guides to choosing capacity, comparing wet and dry hire, planning delivery and understanding the operating requirements behind a machine purchase.
+          {copy.knowledgeCentre.introduction}
         </p>
       </div>
 
       {/* Insights Grid */}
       <div className="mt-12 grid gap-6 md:grid-cols-2">
-        {insights.map((post) => (
+        {copy.knowledgeGuides.map((post) => (
           <Link
             key={post.slug}
             to="/insights/$slug"
@@ -78,6 +80,14 @@ function InsightsIndex() {
           </Link>
         ))}
       </div>
+
+      {copy.knowledgeCentre.additionalInformation ? (
+        <section className="mt-8 rounded-3xl border border-black/[0.06] bg-[#f5f5f7] p-6 sm:p-8">
+          <p className="whitespace-pre-line text-sm leading-relaxed text-[#48484a]">
+            {copy.knowledgeCentre.additionalInformation}
+          </p>
+        </section>
+      ) : null}
 
       <section className="mt-12 rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

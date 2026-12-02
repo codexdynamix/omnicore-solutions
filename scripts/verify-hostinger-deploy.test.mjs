@@ -25,6 +25,12 @@ test("deployment verification requires the expected commit and working PHP APIs"
       return;
     }
 
+    if (request.url === "/api/site-copy.php" && request.method === "GET") {
+      response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ ok: true, copy: {} }));
+      return;
+    }
+
     response.writeHead(404);
     response.end();
   });
@@ -56,5 +62,5 @@ test("deployment verification requires the expected commit and working PHP APIs"
 
   assert.equal(exitCode, 0, stderr);
   assert.match(stdout, new RegExp(`serving commit ${expectedCommit}`));
-  assert.match(stdout, /public quote APIs returned expected JSON/);
+  assert.match(stdout, /published content APIs returned expected JSON/);
 });

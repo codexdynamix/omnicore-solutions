@@ -62,8 +62,25 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
       throw new Error("Public quote API did not validate an incomplete enquiry as expected.");
     }
 
+    const copyResponse = await fetch(new URL("/api/site-copy.php", baseUrl), {
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+    const copyContentType = copyResponse.headers.get("content-type") ?? "";
+    if (!copyResponse.ok || !copyContentType.includes("application/json")) {
+      const body = await copyResponse.text();
+      throw new Error(
+        `Published content API check returned HTTP ${copyResponse.status} (${copyContentType}): ${body.slice(0, 200)}`,
+      );
+    }
+
+    const copyPayload = await copyResponse.json();
+    if (copyPayload.ok !== true || !copyPayload.copy || typeof copyPayload.copy !== "object") {
+      throw new Error("Published content API did not return a public content object.");
+    }
+
     console.log(
-      `Hostinger is serving commit ${expectedCommit}; PHP auth and public quote APIs returned expected JSON.`,
+      `Hostinger is serving commit ${expectedCommit}; PHP auth, public quote, and published content APIs returned expected JSON.`,
     );
     verified = true;
     break;

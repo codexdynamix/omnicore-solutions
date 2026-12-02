@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MediaImage } from "@/components/media-image";
-import { services, whatsappUrl } from "@/data/site";
+import { whatsappUrl } from "@/data/site";
 import { WhatsAppBadge } from "@/components/ui/official-badges";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useSiteCopy } from "@/lib/cms-store";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -19,6 +20,8 @@ export const Route = createFileRoute("/services/")({
 });
 
 function ServicesIndex() {
+  const { divisions } = useSiteCopy();
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
       {/* Header */}
@@ -27,7 +30,7 @@ function ServicesIndex() {
           Divisions · Harare Cranborne Desk
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] sm:text-5xl">
-          Five business divisions. A dedicated hire service.
+          Six specialist business divisions. A dedicated hire service.
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6e6e73]">
           Mining, construction and hardware, farming, industrial machinery, and chemicals and industrial inputs — with a dedicated machinery hire service. Enquire from Cranborne for current stock, specifications and nationwide delivery.
@@ -36,7 +39,7 @@ function ServicesIndex() {
 
       {/* Services List - Apple iOS rounded-3xl cards */}
       <div className="mt-12 grid gap-8">
-        {services.map((service) => (
+        {divisions.map((service) => (
           <div
             key={service.slug}
             className="group grid overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-xs transition-all duration-300 hover:border-black/[0.12] hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] md:grid-cols-12"

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { site, services } from "@/data/site";
+import { site } from "@/data/site";
 import { WhatsAppBadge, GmailBadge, GoogleMapsBadge } from "@/components/ui/official-badges";
 import { useSiteCopy } from "@/lib/cms-store";
 
@@ -85,7 +85,7 @@ export function SiteFooter() {
             Divisions & Hire
           </p>
           <ul className="mt-3 space-y-2 text-xs">
-            {services.map((service) => (
+            {copy.divisions.map((service) => (
               <li key={service.slug}>
                 <Link
                   to="/services/$slug"

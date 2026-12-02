@@ -43,13 +43,15 @@ import {
   CRMClient,
   ExtendedEquipment,
   SiteCopyContent,
+  defaultSiteCopy,
   getStoredCRMClients,
   saveStoredCRMClients,
   getStoredEquipment,
   saveStoredEquipment,
   getStoredSiteCopy,
   saveStoredSiteCopy,
-  resetStoredSiteCopy,
+  normalizeSiteCopyContent,
+  notifySiteCopyUpdated,
   RecycleBinItem,
   getStoredRecycleBin,
   saveStoredRecycleBin,
@@ -62,6 +64,7 @@ import {
   DEFAULT_DEPLOYMENTS,
 } from "@/lib/cms-store";
 import { crmApi } from "@/lib/crm-api";
+import { SiteContentManager } from "@/components/admin-site-content-manager";
 import { WhatsAppIcon } from "@/components/ui/official-badges";
 import { whatsappUrl } from "@/data/site";
 import { ProductPhotoLightbox } from "@/components/product-photo-lightbox";
@@ -782,7 +785,7 @@ function AdminBackoffice() {
 
   // CMS Form State
   const [cmsForm, setCmsForm] = useState<SiteCopyContent>(siteCopy);
-  const [cmsCategory, setCmsCategory] = useState<"all" | "hero" | "yard" | "contact" | "hours" | "divisions" | "about" | "social">("hero");
+  const [cmsCategory, setCmsCategory] = useState<"all" | "hero" | "yard" | "contact" | "hours" | "divisions" | "hire" | "knowledge" | "about" | "social" | "legacy">("hero");
   const [cmsSearch, setCmsSearch] = useState("");
   const [cmsPreviewTab, setCmsPreviewTab] = useState<"hero" | "yard" | "whatsapp" | "about" | "divisions" | "footer">("hero");
   const [cmsLayoutMode, setCmsLayoutMode] = useState<"full" | "split">("full");
@@ -843,11 +846,15 @@ function AdminBackoffice() {
 
   useEffect(() => {
     // Listen for cross-tab or component updates
-    function handleStorageSync() {
+    function handleStorageSync(event: Event) {
       setClients(getStoredCRMClients());
       setEquipmentList(getStoredEquipment());
-      setSiteCopy(getStoredSiteCopy());
-      setCmsForm(getStoredSiteCopy());
+      const copyDetail = (event as CustomEvent<unknown>).detail;
+      const nextCopy = event.type === "omnicore-copy-updated" && copyDetail
+        ? normalizeSiteCopyContent(copyDetail)
+        : getStoredSiteCopy();
+      setSiteCopy(nextCopy);
+      setCmsForm(nextCopy);
       setRecycleBin(getStoredRecycleBin());
       setDeploymentsList(getStoredDeployments());
     }
@@ -878,7 +885,9 @@ function AdminBackoffice() {
       if (Array.isArray(data.equipment)) setEquipmentList(data.equipment);
       if (Array.isArray(data.deployments)) setDeploymentsList(data.deployments);
       if (Array.isArray(data.recycle)) setRecycleBin(data.recycle);
-      if (data.siteCopy) setSiteCopy(data.siteCopy);
+      const copy = normalizeSiteCopyContent(data.siteCopy ?? getStoredSiteCopy());
+      setSiteCopy(copy);
+      setCmsForm(copy);
       if (data.profile) {
         setAdminProfile(data.profile);
         setProfileName(data.profile.fullName || "");
@@ -1165,22 +1174,37 @@ function AdminBackoffice() {
   }
 
   // CMS Handlers
-  function handleSaveSiteCopy(e?: React.FormEvent) {
+  async function handleSaveSiteCopy(e?: React.FormEvent) {
     if (e) e.preventDefault();
-    if (!saveStoredSiteCopy(cmsForm)) return;
-    setSiteCopy(cmsForm);
-    setHasUnsavedChanges(false);
-    triggerToast("Website content saved in this browser.");
+    try {
+      const result = await crmApi.saveSiteCopy(cmsForm);
+      if (!result?.ok) throw new Error(result?.error || "The server did not confirm the website content save.");
+      saveStoredSiteCopy(cmsForm);
+      notifySiteCopyUpdated(cmsForm);
+      setSiteCopy(cmsForm);
+      setCmsForm(cmsForm);
+      setHasUnsavedChanges(false);
+      triggerToast("Website content published for all visitors.");
+    } catch (error) {
+      triggerToast(error instanceof Error ? error.message : "Could not publish website content.");
+    }
   }
 
-  function handleResetSiteCopy() {
+  async function handleResetSiteCopy() {
     if (typeof window !== "undefined" && window.confirm("Reset all website copy and details to original defaults?")) {
-      const def = resetStoredSiteCopy();
-      if (!def) return;
-      setSiteCopy(def);
-      setCmsForm(def);
-      setHasUnsavedChanges(false);
-      triggerToast("Website copy reset in this browser.");
+      try {
+        const result = await crmApi.saveSiteCopy(defaultSiteCopy);
+        if (!result?.ok) throw new Error(result?.error || "The server did not confirm the reset.");
+        const def = normalizeSiteCopyContent(defaultSiteCopy);
+        saveStoredSiteCopy(def);
+        notifySiteCopyUpdated(def);
+        setSiteCopy(def);
+        setCmsForm(def);
+        setHasUnsavedChanges(false);
+        triggerToast("Website content reset and published for all visitors.");
+      } catch (error) {
+        triggerToast(error instanceof Error ? error.message : "Could not reset website content.");
+      }
     }
   }
 
@@ -4192,10 +4216,12 @@ function AdminBackoffice() {
                 { id: "yard", label: "Yard, Facility & Delivery", count: 8 },
                 { id: "contact", label: "Contact Channels & Hotlines", count: 10 },
                 { id: "hours", label: "Hours, Warranties & Terms", count: 10 },
-                { id: "divisions", label: "Division Copy (5 Sectors)", count: 15 },
+                { id: "divisions", label: "Business Divisions (6)", count: 6 },
+                { id: "hire", label: "Machinery Hire", count: 7 },
+                { id: "knowledge", label: "Knowledge Centre", count: 6 },
                 { id: "about", label: "About & Corporate Pillars", count: 8 },
                 { id: "social", label: "Social, Legal & Footer", count: 8 },
-                { id: "all", label: "All Sections", count: 71 },
+                { id: "all", label: "All Website Content", count: 90 },
               ].map((cat) => {
                 const isActive = cmsCategory === cat.id;
                 return (
@@ -4927,7 +4953,7 @@ function AdminBackoffice() {
                   )}
 
                   {/* Category 5: Division Messaging */}
-                  {(cmsCategory === "divisions" || cmsCategory === "all" || cmsSearch) && (
+                  {cmsCategory === "legacy" && (
                     <div className="rounded-3xl border border-black/[0.06] bg-white p-5 sm:p-7 shadow-xs space-y-5">
                       <div className="flex items-center justify-between pb-3.5 border-b border-black/[0.05]">
                         <div className="flex items-center gap-2.5">
@@ -5152,6 +5178,16 @@ function AdminBackoffice() {
                       </div>
                     </div>
                   )}
+
+                  <SiteContentManager
+                    copy={cmsForm}
+                    category={cmsCategory}
+                    searchActive={Boolean(cmsSearch)}
+                    onChange={(nextCopy) => {
+                      setCmsForm(nextCopy);
+                      setHasUnsavedChanges(true);
+                    }}
+                  />
 
                   {/* Category 6: About & Pillars */}
                   {(cmsCategory === "about" || cmsCategory === "all" || cmsSearch) && (
@@ -5659,52 +5695,22 @@ function AdminBackoffice() {
                       <div className="flex items-center justify-between">
                         <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#1D1D1F] border border-black/[0.05]">
                           <Package className="size-3 text-orange-600" />
-                          5 Industrial Sectors
+                          {cmsForm.divisions.length} Public Divisions
                         </span>
                         <span className="text-[10px] text-[#86868B]">Live Headlines</span>
                       </div>
 
                       <div className="space-y-2 text-xs">
-                        <div className="bg-white p-2.5 rounded-xl border border-black/[0.04]">
-                          <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wide block">
-                            {cmsForm.miningEyebrow || "Mining"}
-                          </span>
-                          <p className="font-semibold text-[#1D1D1F] mt-0.5">
-                            {cmsForm.miningHeadline}
-                          </p>
-                        </div>
-                        <div className="bg-white p-2.5 rounded-xl border border-black/[0.04]">
-                          <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wide block">
-                            {cmsForm.hireEyebrow || "Hire Fleet"}
-                          </span>
-                          <p className="font-semibold text-[#1D1D1F] mt-0.5">
-                            {cmsForm.hireHeadline}
-                          </p>
-                        </div>
-                        <div className="bg-white p-2.5 rounded-xl border border-black/[0.04]">
-                          <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wide block">
-                            {cmsForm.farmingEyebrow || "Farming"}
-                          </span>
-                          <p className="font-semibold text-[#1D1D1F] mt-0.5">
-                            {cmsForm.farmingHeadline}
-                          </p>
-                        </div>
-                        <div className="bg-white p-2.5 rounded-xl border border-black/[0.04]">
-                          <span className="text-[10px] font-bold text-zinc-700 uppercase tracking-wide block">
-                            {cmsForm.hardwareEyebrow || "Hardware"}
-                          </span>
-                          <p className="font-semibold text-[#1D1D1F] mt-0.5">
-                            {cmsForm.hardwareHeadline}
-                          </p>
-                        </div>
-                        <div className="bg-white p-2.5 rounded-xl border border-black/[0.04]">
-                          <span className="text-[10px] font-bold text-purple-700 uppercase tracking-wide block">
-                            {cmsForm.industryEyebrow || "Industry"}
-                          </span>
-                          <p className="font-semibold text-[#1D1D1F] mt-0.5">
-                            {cmsForm.industryHeadline}
-                          </p>
-                        </div>
+                        {cmsForm.divisions.map((division) => (
+                          <div key={division.slug} className="bg-white p-2.5 rounded-xl border border-black/[0.04]">
+                            <span className="text-[10px] font-bold text-[#86868B] uppercase tracking-wide block">
+                              {division.eyebrow}
+                            </span>
+                            <p className="font-semibold text-[#1D1D1F] mt-0.5">
+                              {division.headline}
+                            </p>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   )}

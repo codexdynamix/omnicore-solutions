@@ -1,5 +1,7 @@
 export type CRMApiResult = { ok: boolean; error?: string };
 
+export type PublishedSiteCopyResponse = { ok: true; copy: unknown };
+
 export type PublicQuoteLead = {
   name: string;
   company: string;
@@ -42,6 +44,22 @@ export const crmApi = {
   resetPassword: (email: string, code: string, password: string) => request("/api/auth.php?action=reset", { method: "POST", body: JSON.stringify({ email, code, password }) }),
   changeCredentials: (currentPassword: string, email: string, password: string) => request("/api/auth.php?action=change-credentials", { method: "POST", body: JSON.stringify({ currentPassword, email, password }) }),
   list: () => request("/api/crm.php?action=list"),
+  getPublishedSiteCopy: async (): Promise<PublishedSiteCopyResponse> => {
+    const result: unknown = await request("/api/site-copy.php");
+    if (
+      typeof result !== "object" ||
+      result === null ||
+      !("ok" in result) ||
+      result.ok !== true ||
+      !("copy" in result) ||
+      typeof result.copy !== "object" ||
+      result.copy === null ||
+      Array.isArray(result.copy)
+    ) {
+      throw new Error("The published website content API returned an invalid response.");
+    }
+    return { ok: true, copy: result.copy };
+  },
   saveCRM: (items: unknown[]) => request("/api/crm.php?action=save-crm", { method: "POST", body: JSON.stringify({ items }) }),
   saveEquipment: (items: unknown[]) => request("/api/crm.php?action=save-equipment", { method: "POST", body: JSON.stringify({ items }) }),
   saveDeployments: (items: unknown[]) => request("/api/crm.php?action=save-deployments", { method: "POST", body: JSON.stringify({ items }) }),

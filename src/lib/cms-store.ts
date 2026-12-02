@@ -1,6 +1,15 @@
 import { useState, useEffect } from "react";
 import { crmApi } from "@/lib/crm-api";
-import { equipment as initialEquipment, site as initialSite, type Equipment } from "@/data/site";
+import {
+  equipment as initialEquipment,
+  hireRates as initialHireRates,
+  insights as initialInsights,
+  services as initialServices,
+  site as initialSite,
+  type Equipment,
+  type Insight,
+  type Service,
+} from "@/data/site";
 
 export type CRMClient = {
   id: string;
@@ -42,6 +51,36 @@ export type RecycleBinItem = {
   title: string;
   subtitle: string;
   snapshot: CRMClient | ExtendedEquipment;
+};
+
+export type EditableHireRate = {
+  machine: string;
+  output: string;
+  wet: string;
+  dry: string;
+  dailyWetRate: string;
+  dailyDryRate: string;
+  weeklyWetRate: string;
+  weeklyDryRate: string;
+  monthlyWetRate: string;
+  monthlyDryRate: string;
+};
+
+export type HireTerms = {
+  wetDry: string;
+  minimumPeriod: string;
+  operatorAvailability: string;
+  fuelArrangements: string;
+  transportMobilisation: string;
+  bookingAvailability: string;
+  depositCancellation: string;
+};
+
+export type KnowledgeCentreCopy = {
+  eyebrow: string;
+  headline: string;
+  introduction: string;
+  additionalInformation: string;
 };
 
 export type SiteCopyContent = {
@@ -124,6 +163,14 @@ export type SiteCopyContent = {
   industryEyebrow: string;
   industryHeadline: string;
   industrySubheadline: string;
+  chemicalsEyebrow: string;
+  chemicalsHeadline: string;
+  chemicalsSubheadline: string;
+  divisions: Service[];
+  hireRates: EditableHireRate[];
+  hireTerms: HireTerms;
+  knowledgeCentre: KnowledgeCentreCopy;
+  knowledgeGuides: Insight[];
 
   // About & Pillars
   aboutHeadline: string;
@@ -221,6 +268,35 @@ export const defaultSiteCopy: SiteCopyContent = {
   industryEyebrow: "Power · Motors · Compressors",
   industryHeadline: "Industrial gear that doesn't buckle under load shedding.",
   industrySubheadline: "Heavy-duty electric motors, screw compressors, and diesel backup sets calibrated for uninterrupted industrial operation.",
+  chemicalsEyebrow: "Chemicals · Consumables · Inputs",
+  chemicalsHeadline: "The inputs that keep production moving.",
+  chemicalsSubheadline: "Industrial chemicals and operating inputs sourced to your application and specification, with grade, quantity, documentation and delivery confirmed before order.",
+  divisions: initialServices,
+  hireRates: initialHireRates.map((rate) => ({
+    ...rate,
+    dailyWetRate: "Quote on request",
+    dailyDryRate: "Quote on request",
+    weeklyWetRate: "Quote on request",
+    weeklyDryRate: "Quote on request",
+    monthlyWetRate: "Quote on request",
+    monthlyDryRate: "Quote on request",
+  })),
+  hireTerms: {
+    wetDry: "Wet hire includes an operator where available. Dry hire is machine-only for an approved, competent client operator.",
+    minimumPeriod: "Confirmed per machine and mobilisation; ask for the minimum period in your written quote.",
+    operatorAvailability: "Operator availability is confirmed for each machine, date and site before booking.",
+    fuelArrangements: "Fuel responsibility is agreed for each booking and stated in the written quote.",
+    transportMobilisation: "Quoted for the delivery location and site access, with transport and mobilisation shown before booking.",
+    bookingAvailability: "Plant and dates are confirmed by the hire desk. A quote is not a reservation until the booking is accepted.",
+    depositCancellation: "Any deposit and cancellation terms are provided with the booking quote before payment.",
+  },
+  knowledgeCentre: {
+    eyebrow: "Knowledge Centre · Machinery Buying Guides",
+    headline: "Make a better equipment decision.",
+    introduction: "Practical guides to choosing capacity, comparing wet and dry hire, planning delivery and understanding the operating requirements behind a machine purchase.",
+    additionalInformation: "",
+  },
+  knowledgeGuides: initialInsights,
 
   // About & Pillars
   aboutHeadline: "Direct Importers & Stockists of Heavy Industrial Equipment",
@@ -238,6 +314,55 @@ export const defaultSiteCopy: SiteCopyContent = {
   footerCopyright: `© ${new Date().getFullYear()} Omnicore Solutions. All rights reserved. Mining · Construction · Farming · Industrial Supply · Zimbabwe`,
 };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function normalizeSiteCopyContent(value: unknown): SiteCopyContent {
+  const source: Partial<SiteCopyContent> = isRecord(value)
+    ? (value as Partial<SiteCopyContent>)
+    : {};
+  const hireTerms = isRecord(source.hireTerms) ? source.hireTerms : {};
+  const knowledgeCentre = isRecord(source.knowledgeCentre) ? source.knowledgeCentre : {};
+
+  const copy: SiteCopyContent = {
+    ...defaultSiteCopy,
+    ...source,
+    divisions: Array.isArray(source.divisions) ? source.divisions : defaultSiteCopy.divisions,
+    hireRates: Array.isArray(source.hireRates) ? source.hireRates : defaultSiteCopy.hireRates,
+    hireTerms: { ...defaultSiteCopy.hireTerms, ...hireTerms } as HireTerms,
+    knowledgeCentre: {
+      ...defaultSiteCopy.knowledgeCentre,
+      ...knowledgeCentre,
+    } as KnowledgeCentreCopy,
+    knowledgeGuides: Array.isArray(source.knowledgeGuides)
+      ? source.knowledgeGuides
+      : defaultSiteCopy.knowledgeGuides,
+  };
+
+  if (copy.companyReg === "Harare Industrial & Mining Machinery Supplier") {
+    copy.companyReg = defaultSiteCopy.companyReg;
+  }
+  if (
+    copy.footerAbout ===
+    "Direct supply, equipment hire, and on-site plant commissioning from Cranborne, Harare — delivering to claims, farms and project sites nationwide."
+  ) {
+    copy.footerAbout = defaultSiteCopy.footerAbout;
+  }
+  if (
+    /^© \d{4} Omnicore Solutions\. All rights reserved\. Machinery & Plant Zimbabwe · Cranborne, Harare$/.test(
+      copy.footerCopyright,
+    )
+  ) {
+    copy.footerCopyright = defaultSiteCopy.footerCopyright;
+  }
+  if (copy.whatsappMessage === "Hello Omnicore Harare Desk — I would like an equipment quote.") {
+    copy.whatsappMessage = defaultSiteCopy.whatsappMessage;
+  }
+
+  return copy;
+}
+
 export const defaultCRMClients: CRMClient[] = [];
 
 export const defaultExtendedEquipment: ExtendedEquipment[] = [];
@@ -246,6 +371,8 @@ const STORAGE_KEY_CRM = "omnicore_crm_clients_v2";
 const STORAGE_KEY_EQUIPMENT = "omnicore_equipment_inventory_v2";
 const STORAGE_KEY_SITE_COPY = "omnicore_site_copy_v2";
 const STORAGE_KEY_RECYCLE = "omnicore_recycle_bin_v1";
+let publishedSiteCopy: SiteCopyContent | null = null;
+let publishedSiteCopyRequest: Promise<SiteCopyContent> | null = null;
 
 export function getStoredCRMClients(): CRMClient[] {
   if (typeof window === "undefined") return defaultCRMClients;
@@ -362,29 +489,7 @@ export function getStoredSiteCopy(): SiteCopyContent {
     if (!raw) return defaultSiteCopy;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return defaultSiteCopy;
-
-    const copy = { ...defaultSiteCopy, ...parsed };
-    if (copy.companyReg === "Harare Industrial & Mining Machinery Supplier") {
-      copy.companyReg = defaultSiteCopy.companyReg;
-    }
-    if (
-      copy.footerAbout ===
-      "Direct supply, equipment hire, and on-site plant commissioning from Cranborne, Harare — delivering to claims, farms and project sites nationwide."
-    ) {
-      copy.footerAbout = defaultSiteCopy.footerAbout;
-    }
-    if (
-      typeof copy.footerCopyright === "string" &&
-      /^© \d{4} Omnicore Solutions\. All rights reserved\. Machinery & Plant Zimbabwe · Cranborne, Harare$/.test(
-        copy.footerCopyright,
-      )
-    ) {
-      copy.footerCopyright = defaultSiteCopy.footerCopyright;
-    }
-    if (copy.whatsappMessage === "Hello Omnicore Harare Desk — I would like an equipment quote.") {
-      copy.whatsappMessage = defaultSiteCopy.whatsappMessage;
-    }
-    return copy;
+    return normalizeSiteCopyContent(parsed);
   } catch {
     return defaultSiteCopy;
   }
@@ -394,8 +499,6 @@ export function saveStoredSiteCopy(copy: SiteCopyContent): boolean {
   if (typeof window === "undefined") return false;
   try {
     localStorage.setItem(STORAGE_KEY_SITE_COPY, JSON.stringify(copy));
-    void crmApi.saveSiteCopy(copy).catch(() => undefined);
-    window.dispatchEvent(new CustomEvent("omnicore-copy-updated"));
     return true;
   } catch {
     announceStorageError(new Error("Could not save site content in this browser."));
@@ -403,11 +506,18 @@ export function saveStoredSiteCopy(copy: SiteCopyContent): boolean {
   }
 }
 
+export function notifySiteCopyUpdated(copy: SiteCopyContent): void {
+  const normalized = normalizeSiteCopyContent(copy);
+  publishedSiteCopy = normalized;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("omnicore-copy-updated", { detail: normalized }));
+  }
+}
+
 export function resetStoredSiteCopy(): SiteCopyContent | null {
   if (typeof window === "undefined") return null;
   try {
     localStorage.setItem(STORAGE_KEY_SITE_COPY, JSON.stringify(defaultSiteCopy));
-    window.dispatchEvent(new CustomEvent("omnicore-copy-updated"));
     return defaultSiteCopy;
   } catch {
     announceStorageError(new Error("Could not reset website content in this browser."));
@@ -419,13 +529,52 @@ export function useSiteCopy(): SiteCopyContent {
   const [copy, setCopy] = useState<SiteCopyContent>(defaultSiteCopy);
 
   useEffect(() => {
-    function onUpdate() {
-      setCopy(getStoredSiteCopy());
+    let active = true;
+    function onUpdate(event: Event) {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (detail) {
+        const updated = normalizeSiteCopyContent(detail);
+        publishedSiteCopy = updated;
+        setCopy(updated);
+      }
     }
-    onUpdate();
+    function onStorage(event: StorageEvent) {
+      if (event.key !== STORAGE_KEY_SITE_COPY) return;
+      const updated = getStoredSiteCopy();
+      publishedSiteCopy = updated;
+      setCopy(updated);
+    }
+
     window.addEventListener("omnicore-copy-updated", onUpdate);
+    window.addEventListener("storage", onStorage);
+    if (publishedSiteCopy) {
+      setCopy(publishedSiteCopy);
+    } else {
+      if (!publishedSiteCopyRequest) {
+        const request = crmApi
+          .getPublishedSiteCopy()
+          .then((response) => {
+            const latest = publishedSiteCopy ?? normalizeSiteCopyContent(response.copy);
+            publishedSiteCopy = latest;
+            return latest;
+          })
+          .finally(() => {
+            if (publishedSiteCopyRequest === request) publishedSiteCopyRequest = null;
+          });
+        publishedSiteCopyRequest = request;
+      }
+      void publishedSiteCopyRequest
+        .then((published) => {
+          if (active) setCopy(published);
+        })
+        .catch((error: unknown) => {
+          if (active) console.error("Could not load published website content.", error);
+        });
+    }
     return () => {
+      active = false;
       window.removeEventListener("omnicore-copy-updated", onUpdate);
+      window.removeEventListener("storage", onStorage);
     };
   }, []);
 

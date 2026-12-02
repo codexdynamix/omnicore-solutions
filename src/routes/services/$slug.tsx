@@ -8,9 +8,10 @@ import {
 import { EquipmentCard } from "@/components/equipment-card";
 import { MediaImage } from "@/components/media-image";
 import { QuoteForm } from "@/components/quote-form";
-import { equipment, getService, hireRates, whatsappUrl } from "@/data/site";
+import { equipment, getService, whatsappUrl } from "@/data/site";
 import { WhatsAppIcon } from "@/components/ui/official-badges";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { useSiteCopy } from "@/lib/cms-store";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -28,8 +29,19 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServicePage() {
-  const { service } = Route.useLoaderData();
+  const { service: initialService } = Route.useLoaderData();
+  const copy = useSiteCopy();
+  const service = copy.divisions.find((item) => item.slug === initialService.slug) ?? initialService;
   const related = equipment.filter((item) => item.category === service.slug);
+  const hireTermCards = [
+    { title: "Wet or dry hire", detail: copy.hireTerms.wetDry },
+    { title: "Minimum hire period", detail: copy.hireTerms.minimumPeriod },
+    { title: "Operator availability", detail: copy.hireTerms.operatorAvailability },
+    { title: "Fuel arrangements", detail: copy.hireTerms.fuelArrangements },
+    { title: "Transport and mobilisation", detail: copy.hireTerms.transportMobilisation },
+    { title: "Booking availability", detail: copy.hireTerms.bookingAvailability },
+    { title: "Deposit and cancellation", detail: copy.hireTerms.depositCancellation },
+  ];
 
   return (
     <main className="pb-16">
@@ -119,19 +131,25 @@ function ServicePage() {
           </div>
 
           <div className="mt-6 overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-xs">
-            <div className="hidden grid-cols-4 gap-4 border-b border-black/[0.06] bg-[#f5f5f7] px-6 py-3.5 text-xs font-semibold text-[#1d1d1f] uppercase tracking-wider md:grid">
+            <div className="hidden grid-cols-10 gap-4 border-b border-black/[0.06] bg-[#f5f5f7] px-6 py-3.5 text-xs font-semibold text-[#1d1d1f] uppercase tracking-wider md:grid">
               <span>Machinery Model</span>
               <span>Capacity / Output</span>
               <span>Wet hire basis</span>
               <span>Dry hire basis</span>
+              <span>Daily wet</span>
+              <span>Daily dry</span>
+              <span>Weekly wet</span>
+              <span>Weekly dry</span>
+              <span>Monthly wet</span>
+              <span>Monthly dry</span>
             </div>
-            {hireRates.map((row) => (
+            {copy.hireRates.map((row, index) => (
               <div
-                key={row.machine}
-                className="grid gap-1 border-b border-black/[0.04] px-6 py-4 transition-colors hover:bg-black/[0.02] last:border-0 md:grid-cols-4 md:gap-4 md:items-center text-xs"
+                key={`${row.machine}-${index}`}
+                className="grid gap-1 border-b border-black/[0.04] px-6 py-4 transition-colors hover:bg-black/[0.02] last:border-0 md:grid-cols-10 md:gap-4 md:items-center text-xs"
               >
-                <p className="font-semibold text-[#1d1d1f]">{row.machine}</p>
-                <p className="text-[#6e6e73]">{row.output}</p>
+                <p className="font-semibold text-[#1d1d1f]"><span className="md:hidden text-[#86868b] mr-1">Machine:</span>{row.machine}</p>
+                <p className="text-[#6e6e73]"><span className="md:hidden text-[#86868b] mr-1">Output:</span>{row.output}</p>
                 <div className="font-medium text-[#1d1d1f]">
                   <span className="md:hidden text-[#86868b] mr-1">Wet:</span>
                   {row.wet}
@@ -140,37 +158,18 @@ function ServicePage() {
                   <span className="md:hidden text-[#86868b] mr-1">Dry:</span>
                   {row.dry}
                 </div>
+                <div className="text-[#6e6e73]"><span className="md:hidden text-[#86868b] mr-1">Daily wet:</span>{row.dailyWetRate}</div>
+                <div className="text-[#6e6e73]"><span className="md:hidden text-[#86868b] mr-1">Daily dry:</span>{row.dailyDryRate}</div>
+                <div className="text-[#6e6e73]"><span className="md:hidden text-[#86868b] mr-1">Weekly wet:</span>{row.weeklyWetRate}</div>
+                <div className="text-[#6e6e73]"><span className="md:hidden text-[#86868b] mr-1">Weekly dry:</span>{row.weeklyDryRate}</div>
+                <div className="text-[#6e6e73]"><span className="md:hidden text-[#86868b] mr-1">Monthly wet:</span>{row.monthlyWetRate}</div>
+                <div className="text-[#6e6e73]"><span className="md:hidden text-[#86868b] mr-1">Monthly dry:</span>{row.monthlyDryRate}</div>
               </div>
             ))}
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                title: "Wet or dry hire",
-                detail: "Wet hire includes an operator where available. Dry hire is machine-only for an approved, competent client operator.",
-              },
-              {
-                title: "Minimum hire period",
-                detail: "Confirmed per machine and mobilisation; ask for the minimum period in your written quote.",
-              },
-              {
-                title: "Operator and fuel",
-                detail: "Operator availability and who supplies fuel are agreed for each booking and stated in the quote.",
-              },
-              {
-                title: "Transport and mobilisation",
-                detail: "Quoted for the delivery location and site access, with transport and mobilisation shown before booking.",
-              },
-              {
-                title: "Booking availability",
-                detail: "Plant and dates are confirmed by the hire desk. A quote is not a reservation until the booking is accepted.",
-              },
-              {
-                title: "Deposit and cancellation",
-                detail: "Any deposit and cancellation terms are provided with the booking quote before payment.",
-              },
-            ].map((item) => (
+            {hireTermCards.map((item) => (
               <div
                 key={item.title}
                 className="rounded-2xl border border-black/[0.06] bg-white p-5"

@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { nav, services, site, whatsappUrl } from "@/data/site";
+import { nav, site, whatsappUrl } from "@/data/site";
 import { WhatsAppIcon } from "@/components/ui/official-badges";
 import { cn } from "@/lib/utils";
+import { useSiteCopy } from "@/lib/cms-store";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { divisions } = useSiteCopy();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-paper/85 backdrop-blur-2xl transition-all">
@@ -125,7 +127,7 @@ export function SiteHeader() {
             </div>
 
             <div className="grid grid-cols-1 gap-1">
-              {services.map((service) => (
+              {divisions.map((service) => (
                 <Link
                   key={service.slug}
                   to="/services/$slug"

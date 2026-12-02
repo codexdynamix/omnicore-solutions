@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { MediaImage } from "@/components/media-image";
-import { getInsight, insights, whatsappUrl } from "@/data/site";
+import { getInsight, whatsappUrl } from "@/data/site";
 import { WhatsAppBadge } from "@/components/ui/official-badges";
 import { ArrowLeft } from "lucide-react";
+import { useSiteCopy } from "@/lib/cms-store";
 
 export const Route = createFileRoute("/insights/$slug")({
   loader: ({ params }) => {
@@ -20,8 +21,10 @@ export const Route = createFileRoute("/insights/$slug")({
 });
 
 function InsightPage() {
-  const { post } = Route.useLoaderData();
-  const more = insights.filter((item) => item.slug !== post.slug).slice(0, 2);
+  const { post: initialPost } = Route.useLoaderData();
+  const copy = useSiteCopy();
+  const post = copy.knowledgeGuides.find((item) => item.slug === initialPost.slug) ?? initialPost;
+  const more = copy.knowledgeGuides.filter((item) => item.slug !== post.slug).slice(0, 2);
 
   return (
     <main className="pb-20">

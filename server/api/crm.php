@@ -54,7 +54,14 @@ if ($action === 'save-profile' && $method === 'POST') {
 }
 
 if ($action === 'save-site-copy' && $method === 'POST') {
-  $stmt=$pdo->prepare('INSERT INTO site_copy (id,content_json) VALUES (1,?) ON DUPLICATE KEY UPDATE content_json=VALUES(content_json)'); $stmt->execute([json_encode($body['copy']??[])]); json_response(['ok'=>true]);
+  $copy = $body['copy'] ?? null;
+  if (!is_array($copy)) json_response(['ok'=>false,'error'=>'Website content must be an object.'],422);
+  $encoded = json_encode($copy, JSON_UNESCAPED_UNICODE);
+  if ($encoded === false) json_response(['ok'=>false,'error'=>'Website content could not be encoded.'],422);
+  if (strlen($encoded) > 1048576) json_response(['ok'=>false,'error'=>'Website content exceeds the 1 MB limit.'],413);
+  $stmt=$pdo->prepare('INSERT INTO site_copy (id,content_json) VALUES (1,?) ON DUPLICATE KEY UPDATE content_json=VALUES(content_json)');
+  $stmt->execute([$encoded]);
+  json_response(['ok'=>true]);
 }
 
 json_response(['ok'=>false,'error'=>'Unknown action'],404);
