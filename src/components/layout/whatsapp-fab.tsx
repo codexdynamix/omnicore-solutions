@@ -5,8 +5,9 @@ import { useSiteCopy } from "@/lib/cms-store";
 
 export function WhatsappFab() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const copy = useSiteCopy();
-  if (pathname === "/quote" || pathname === "/contact") return null;
+  if (normalizedPathname === "/quote" || normalizedPathname === "/contact") return null;
 
   const num = copy.whatsappNumber || site.whatsappNumber;
   const msg = copy.whatsappMessage || "Hello Omnicore Harare Desk — I would like an equipment quote.";
