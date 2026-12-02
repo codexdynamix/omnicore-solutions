@@ -443,7 +443,7 @@ function AdminBackoffice() {
   const [deployPlant, setDeployPlant] = useState("");
   const [deployCategory, setDeployCategory] = useState<DeploymentRecord["category"]>("hire");
   const [deploySku, setDeploySku] = useState("");
-  const [deployImage, setDeployImage] = useState("/images/cat-excavator.jpg");
+  const [deployImage, setDeployImage] = useState("");
   const [deployClient, setDeployClient] = useState("");
   const [deploySite, setDeploySite] = useState("");
   const [deployProvince, setDeployProvince] = useState("Harare");
@@ -462,7 +462,7 @@ function AdminBackoffice() {
     setDeployPlant("");
     setDeployCategory("hire");
     setDeploySku(`OMNI-HIR-${Math.floor(100 + Math.random() * 900)}`);
-    setDeployImage("/images/cat-excavator.jpg");
+    setDeployImage("");
     setDeployClient("");
     setDeploySite("");
     setDeployProvince("Harare");
@@ -489,7 +489,7 @@ function AdminBackoffice() {
     setDeployPlant(dep.plant);
     setDeployCategory(dep.category);
     setDeploySku(dep.sku || "");
-    setDeployImage(dep.image || "/images/cat-excavator.jpg");
+    setDeployImage(dep.image || "");
     setDeployClient(dep.client);
     setDeploySite(dep.site);
     setDeployProvince(dep.province);
@@ -517,7 +517,8 @@ function AdminBackoffice() {
     }
 
     const numericMatch = deployRate.replace(/[^0-9.]/g, "");
-    const numericDailyRate = parseFloat(numericMatch) || 0;
+    const numericDailyRate = Number.parseFloat(numericMatch);
+    const hasNumericDailyRate = numericMatch !== "" && Number.isFinite(numericDailyRate);
 
     if (editingDeployment) {
       const updated: DeploymentRecord = {
@@ -526,13 +527,13 @@ function AdminBackoffice() {
         plant: deployPlant.trim(),
         category: deployCategory,
         sku: deploySku.trim() || editingDeployment.sku,
-        image: deployImage || editingDeployment.image,
+        image: deployImage.trim(),
         client: deployClient.trim(),
         site: deploySite.trim() || editingDeployment.site,
         province: deployProvince,
         operator: deployOperator,
         rate: deployRate.trim(),
-        dailyRateUSD: numericDailyRate || editingDeployment.dailyRateUSD,
+        dailyRateUSD: hasNumericDailyRate ? numericDailyRate : editingDeployment.dailyRateUSD,
         status: deployStatus,
         startDate: deployStartDate,
         scheduledReturn: deployReturnDate || editingDeployment.scheduledReturn,
@@ -554,13 +555,13 @@ function AdminBackoffice() {
         plant: deployPlant.trim(),
         category: deployCategory,
         sku: deploySku.trim() || `OMNI-HIR-${Math.floor(100 + Math.random() * 900)}`,
-        image: deployImage || "/images/cat-excavator.jpg",
+        image: deployImage.trim(),
         client: deployClient.trim(),
         site: deploySite.trim() || "Harare Metro",
         province: deployProvince,
         operator: deployOperator,
         rate: deployRate.trim() || "$480 / day",
-        dailyRateUSD: numericDailyRate || 480,
+        dailyRateUSD: hasNumericDailyRate ? numericDailyRate : 480,
         status: deployStatus,
         startDate: deployStartDate || new Date().toISOString().slice(0, 10),
         scheduledReturn: deployReturnDate || new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
@@ -6117,9 +6118,12 @@ function AdminBackoffice() {
                             ? "bg-[#FAF5FF] text-[#7E22CE] border-purple-200"
                             : "bg-[#F5F5F7] text-[#6E6E73] border-gray-200";
 
-                        const whatsappLink = `https://wa.me/${(dep.contactPhone || "+263772109441").replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                          `Hello ${dep.contactPerson || dep.client}, this is Omnicore Solutions Harare regarding the ${dep.plant} on site at ${dep.site} (Contract Ref: ${dep.contractRef}).`
-                        )}`;
+                        const contactDigits = dep.contactPhone?.replace(/[^0-9]/g, "") ?? "";
+                        const whatsappLink = contactDigits.length >= 7
+                          ? `https://wa.me/${contactDigits}?text=${encodeURIComponent(
+                              `Hello ${dep.contactPerson || dep.client}, this is Omnicore Solutions Harare regarding the ${dep.plant} on site at ${dep.site} (Contract Ref: ${dep.contractRef}).`
+                            )}`
+                          : null;
 
                         return (
                           <tr key={dep.id} className="hover:bg-[#F9F9FA] transition-colors group">
@@ -6142,14 +6146,18 @@ function AdminBackoffice() {
                                   className="relative size-12 rounded-xl overflow-hidden bg-black/[0.05] border border-black/[0.08] shrink-0 cursor-pointer group/thumb shadow-2xs"
                                   title="Click to preview on large screen"
                                 >
-                                  <img
-                                    src={dep.image || "/images/cat-excavator.jpg"}
-                                    alt={dep.plant}
-                                    className="size-full object-cover transition-transform group-hover/thumb:scale-110"
-                                    onError={(e) => {
-                                      (e.target as HTMLImageElement).src = "/images/hero.jpg";
-                                    }}
-                                  />
+                                  {dep.image ? (
+                                    <img
+                                      src={dep.image}
+                                      alt={dep.plant}
+                                      className="size-full object-cover transition-transform group-hover/thumb:scale-110"
+                                      onError={(e) => {
+                                        e.currentTarget.style.display = "none";
+                                      }}
+                                    />
+                                  ) : (
+                                    <span className="flex size-full items-center justify-center text-[8px] text-[#86868B]">No photo</span>
+                                  )}
                                   <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center transition-opacity">
                                     <ZoomIn className="size-3 text-white" />
                                   </div>
@@ -6298,15 +6306,17 @@ function AdminBackoffice() {
                                 >
                                   <Edit3 className="size-3.5" />
                                 </button>
-                                <a
-                                  href={whatsappLink}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex size-7.5 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-[#1B833E] hover:bg-emerald-100 transition-all cursor-pointer"
-                                  title="WhatsApp Client Regarding Contract"
-                                >
-                                  <WhatsAppIcon className="size-3.5" />
-                                </a>
+                                {whatsappLink && (
+                                  <a
+                                    href={whatsappLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex size-7.5 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-[#1B833E] hover:bg-emerald-100 transition-all cursor-pointer"
+                                    title="WhatsApp Client Regarding Contract"
+                                  >
+                                    <WhatsAppIcon className="size-3.5" />
+                                  </a>
+                                )}
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteDeployment(dep.id)}
@@ -6341,9 +6351,12 @@ function AdminBackoffice() {
                       ? "bg-[#FAF5FF] text-[#7E22CE] border-purple-200"
                       : "bg-[#F5F5F7] text-[#6E6E73] border-gray-200";
 
-                  const whatsappLink = `https://wa.me/${(dep.contactPhone || "+263772109441").replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                    `Hello ${dep.contactPerson || dep.client}, this is Omnicore Solutions Harare regarding the ${dep.plant} on site at ${dep.site} (Contract Ref: ${dep.contractRef}).`
-                  )}`;
+                  const contactDigits = dep.contactPhone?.replace(/[^0-9]/g, "") ?? "";
+                  const whatsappLink = contactDigits.length >= 7
+                    ? `https://wa.me/${contactDigits}?text=${encodeURIComponent(
+                        `Hello ${dep.contactPerson || dep.client}, this is Omnicore Solutions Harare regarding the ${dep.plant} on site at ${dep.site} (Contract Ref: ${dep.contractRef}).`
+                      )}`
+                    : null;
 
                   return (
                     <div
@@ -6368,14 +6381,18 @@ function AdminBackoffice() {
                           className="relative size-16 sm:size-20 rounded-xl overflow-hidden bg-black/[0.05] border border-black/[0.08] shrink-0 cursor-pointer shadow-2xs group/pic"
                           title="Click to view photo in large screen"
                         >
-                          <img
-                            src={dep.image || "/images/cat-excavator.jpg"}
-                            alt={dep.plant}
-                            className="size-full object-cover transition-transform group-hover/pic:scale-105"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/images/hero.jpg";
-                            }}
-                          />
+                          {dep.image ? (
+                            <img
+                              src={dep.image}
+                              alt={dep.plant}
+                              className="size-full object-cover transition-transform group-hover/pic:scale-105"
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                              }}
+                            />
+                          ) : (
+                            <span className="flex size-full items-center justify-center text-xs text-[#86868B]">No photo</span>
+                          )}
                           <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/pic:opacity-100 transition-opacity flex items-center justify-center">
                             <ZoomIn className="size-4 text-white" />
                           </div>
@@ -6446,15 +6463,17 @@ function AdminBackoffice() {
                             <Edit3 className="size-3" />
                             <span>Edit</span>
                           </button>
-                          <a
-                            href={whatsappLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
-                            title="WhatsApp client"
-                          >
-                            <WhatsAppIcon className="size-3" />
-                          </a>
+                          {whatsappLink && (
+                            <a
+                              href={whatsappLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                              title="WhatsApp client"
+                            >
+                              <WhatsAppIcon className="size-3" />
+                            </a>
+                          )}
                           <button
                             type="button"
                             onClick={() => handleDeleteDeployment(dep.id)}
@@ -6517,14 +6536,20 @@ function AdminBackoffice() {
                               </div>
 
                               <div className="flex items-center gap-2">
-                                <img
-                                  src={dep.image || "/images/cat-excavator.jpg"}
-                                  alt={dep.plant}
-                                  className="size-9 rounded-lg object-cover bg-black/[0.04] shrink-0"
-                                  onError={(e) => {
-                                    (e.target as HTMLImageElement).src = "/images/hero.jpg";
-                                  }}
-                                />
+                                {dep.image ? (
+                                  <img
+                                    src={dep.image}
+                                    alt={dep.plant}
+                                    className="size-9 rounded-lg object-cover bg-black/[0.04] shrink-0"
+                                    onError={(e) => {
+                                      e.currentTarget.style.display = "none";
+                                    }}
+                                  />
+                                ) : (
+                                  <div className="flex size-9 items-center justify-center rounded-lg bg-black/[0.04] text-[7px] text-[#86868B] shrink-0">
+                                    No photo
+                                  </div>
+                                )}
                                 <div className="min-w-0 flex-1">
                                   <h4 className="text-xs font-semibold text-[#1D1D1F] truncate leading-tight">
                                     {dep.plant}
@@ -6657,7 +6682,7 @@ function AdminBackoffice() {
                               setDeployPlant(chosenProd.name);
                               setDeployCategory((chosenProd.category as any) || "hire");
                               if (chosenProd.sku) setDeploySku(chosenProd.sku);
-                              if (chosenProd.image) setDeployImage(chosenProd.image);
+                              setDeployImage(chosenProd.image || "");
                               if (chosenProd.price) setDeployRate(chosenProd.price);
                             }
                           }}
@@ -6728,7 +6753,7 @@ function AdminBackoffice() {
                             type="text"
                             value={deployImage}
                             onChange={(e) => setDeployImage(e.target.value)}
-                            placeholder="/images/cat-excavator.jpg"
+                            placeholder="Image URL or upload a file"
                             className="flex-1 h-8.5 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#1D1D1F] focus:border-black focus:outline-none"
                           />
                           <label className="h-8.5 px-3 rounded-lg border border-black/[0.08] bg-[#F5F5F7] hover:bg-[#EBEBEB] text-[#1D1D1F] font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer shrink-0">
