@@ -7,11 +7,11 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: "Specialized Machinery Lines | Omnicore Solutions Zimbabwe" },
+      { title: "Business Divisions & Machinery Hire | Omnicore Solutions Zimbabwe" },
       {
         name: "description",
         content:
-          "Five specialized machinery lines from Harare: mining equipment, hardware & construction, machinery hire, farming plant, and industrial manufacturing.",
+          "Explore Omnicore's mining, construction and hardware, farming, industrial machinery, chemicals and industrial inputs divisions, plus dedicated wet and dry machinery hire.",
       },
     ],
   }),
@@ -27,10 +27,10 @@ function ServicesIndex() {
           Divisions · Harare Cranborne Desk
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] sm:text-5xl">
-          Five divisions. One engineering desk.
+          Five business divisions. A dedicated hire service.
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6e6e73]">
-          Mining circuits, construction plant hire, hardware supplies, commercial farming equipment and industrial production machinery — engineered for Zimbabwe, quoted from Cranborne, dispatched nationwide.
+          Mining, construction and hardware, farming, industrial machinery, and chemicals and industrial inputs — with a dedicated machinery hire service. Enquire from Cranborne for current stock, specifications and nationwide delivery.
         </p>
       </div>
 
@@ -89,7 +89,7 @@ function ServicesIndex() {
                   params={{ slug: service.slug }}
                   className="inline-flex items-center text-xs font-medium text-[#0071e3] hover:underline"
                 >
-                  <span>Explore machinery line</span>
+                  <span>Explore division or service</span>
                   <ArrowRight className="size-3 ml-1" />
                 </Link>
 

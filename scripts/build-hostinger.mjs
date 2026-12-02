@@ -116,6 +116,7 @@ const ROUTES = [
   "/services/hire",
   "/services/farming",
   "/services/industry",
+  "/services/chemicals",
   "/contact",
   "/quote",
   "/projects",

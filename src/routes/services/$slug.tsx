@@ -103,8 +103,11 @@ function ServicePage() {
                 Plant Hire Rate Card
               </p>
               <h2 className="text-2xl font-semibold tracking-tight text-[#1d1d1f] sm:text-3xl">
-                Wet and dry hire, firm transparency.
+                Wet and dry hire, with the job terms made clear.
               </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#6e6e73]">
+                Ask for daily, weekly or monthly pricing. Rates, minimum duration and availability are confirmed for the machine, dates and site before booking.
+              </p>
             </div>
             <a
               href={whatsappUrl("Hello Omnicore, I want to book equipment hire.")}
@@ -119,8 +122,8 @@ function ServicePage() {
             <div className="hidden grid-cols-4 gap-4 border-b border-black/[0.06] bg-[#f5f5f7] px-6 py-3.5 text-xs font-semibold text-[#1d1d1f] uppercase tracking-wider md:grid">
               <span>Machinery Model</span>
               <span>Capacity / Output</span>
-              <span>Wet Hire Rate</span>
-              <span>Dry Hire Rate</span>
+              <span>Wet hire basis</span>
+              <span>Dry hire basis</span>
             </div>
             {hireRates.map((row) => (
               <div
@@ -140,13 +143,50 @@ function ServicePage() {
               </div>
             ))}
           </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: "Wet or dry hire",
+                detail: "Wet hire includes an operator where available. Dry hire is machine-only for an approved, competent client operator.",
+              },
+              {
+                title: "Minimum hire period",
+                detail: "Confirmed per machine and mobilisation; ask for the minimum period in your written quote.",
+              },
+              {
+                title: "Operator and fuel",
+                detail: "Operator availability and who supplies fuel are agreed for each booking and stated in the quote.",
+              },
+              {
+                title: "Transport and mobilisation",
+                detail: "Quoted for the delivery location and site access, with transport and mobilisation shown before booking.",
+              },
+              {
+                title: "Booking availability",
+                detail: "Plant and dates are confirmed by the hire desk. A quote is not a reservation until the booking is accepted.",
+              },
+              {
+                title: "Deposit and cancellation",
+                detail: "Any deposit and cancellation terms are provided with the booking quote before payment.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-black/[0.06] bg-white p-5"
+              >
+                <h3 className="text-sm font-semibold text-[#1d1d1f]">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#6e6e73]">{item.detail}</p>
+              </div>
+            ))}
+          </div>
         </section>
       ) : null}
 
       {/* Equipment Grid */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight text-[#1d1d1f] sm:text-3xl">
-          Machinery in this division
+          Products and plant in this division
         </h2>
         {related.length > 0 ? (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -154,7 +194,18 @@ function ServicePage() {
               <EquipmentCard key={item.id} item={item} />
             ))}
           </div>
-        ) : null}
+        ) : (
+          <div className="mt-8 flex flex-wrap gap-2">
+            {service.equipment.map((item) => (
+              <span
+                key={item}
+                className="rounded-full bg-black/[0.04] px-4 py-2 text-xs font-medium text-[#1d1d1f]"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* FAQs */}

@@ -7,7 +7,7 @@ import { services, whatsappUrl } from "@/data/site";
 import { WhatsAppBadge, WhatsAppIcon } from "@/components/ui/official-badges";
 import { addInboundLeadToCRM } from "@/lib/cms-store";
 
-const intents = ["Buy", "Hire", "Both", "General"] as const;
+const intents = ["Buy", "Hire"] as const;
 
 type QuoteFormProps = {
   defaultService?: string;
@@ -28,12 +28,16 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
     const form = new FormData(event.currentTarget);
     const payload = {
       name: String(form.get("name") ?? "").trim(),
+      company: String(form.get("company") ?? "").trim(),
       phone: String(form.get("phone") ?? "").trim(),
       email: String(form.get("email") ?? "").trim(),
       service: selectedService || String(form.get("service") ?? "").trim(),
+      machine: String(form.get("machine") ?? "").trim(),
       intent: selectedIntent,
+      capacity: String(form.get("capacity") ?? "").trim(),
       message: String(form.get("message") ?? "").trim(),
       location: String(form.get("location") ?? "").trim(),
+      expectedDate: String(form.get("expectedDate") ?? "").trim(),
       at: new Date().toISOString(),
     };
 
@@ -50,9 +54,17 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
         name: payload.name,
         phone: payload.phone,
         email: payload.email,
-        service: payload.service,
+        service: payload.service || payload.machine,
         intent: payload.intent,
-        message: payload.message,
+        message: [
+          payload.company ? `Company: ${payload.company}` : "",
+          `Machine or product: ${payload.machine}`,
+          `Required capacity/output: ${payload.capacity}`,
+          `Expected date: ${payload.expectedDate || "To be confirmed"}`,
+          payload.message ? `Additional requirements: ${payload.message}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
         location: payload.location,
       });
       if (!result.success) {
@@ -65,14 +77,17 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
     }
 
     const text = [
-      `Hello Omnicore Harare Desk, I need a machinery quote.`,
+      `Hello Omnicore Harare Desk, I need a quote.`,
       `Name: ${payload.name || "Client"}.`,
-      `Requirement: ${payload.intent}.`,
-      payload.service ? `Category: ${payload.service}.` : "",
+      payload.company ? `Company: ${payload.company}.` : "",
+      `Buy or hire: ${payload.intent}.`,
+      `Machine or product required: ${payload.machine}.`,
+      payload.service ? `Business division: ${payload.service}.` : "",
+      `Required capacity/output: ${payload.capacity}.`,
       payload.location ? `Site/Location: ${payload.location}.` : "",
-      payload.message ? `Details: ${payload.message}.` : "",
-      payload.phone ? `Phone: ${payload.phone}` : "",
-      payload.email ? `Email: ${payload.email}` : "",
+      `Expected purchase/hire date: ${payload.expectedDate || "To be confirmed"}.`,
+      payload.message ? `Additional requirements: ${payload.message}.` : "",
+      payload.phone ? `WhatsApp: ${payload.phone}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -92,7 +107,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
           Ready to send on WhatsApp
         </h3>
         <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
-          Your machinery requirement is compiled. Launch WhatsApp to chat directly with our Cranborne engineering staff.
+          Your request is ready. Launch WhatsApp to share it with the Cranborne desk.
         </p>
         {submissionError && (
           <p role="status" className="mt-3 text-xs text-amber-700">
@@ -129,7 +144,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-[#1d1d1f]">
-            Request equipment pricing
+            Request a quote
           </h2>
           <p className="mt-0.5 text-xs text-[#86868b]">
             Submit to prepare a WhatsApp message. This development version keeps its draft only in this browser.
@@ -139,17 +154,30 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
       </div>
 
       <div className="mt-6 space-y-4">
-        {/* Name and Phone */}
+        {/* Contact details */}
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1">
             <Label htmlFor="quote-name" className="text-xs font-medium text-[#1d1d1f]">
-              Name / Company *
+              Your name *
             </Label>
             <Input
               id="quote-name"
               name="name"
               required
+              autoComplete="name"
               placeholder="e.g. Tendai Moyo"
+              className="h-10 rounded-xl text-xs bg-[#fbfbfd] border-black/[0.08] focus:border-[#0071e3]"
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="quote-company" className="text-xs font-medium text-[#1d1d1f]">
+              Company (if applicable)
+            </Label>
+            <Input
+              id="quote-company"
+              name="company"
+              autoComplete="organization"
+              placeholder="Company or organization"
               className="h-10 rounded-xl text-xs bg-[#fbfbfd] border-black/[0.08] focus:border-[#0071e3]"
             />
           </div>
@@ -168,14 +196,14 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
           </div>
         </div>
 
-        {/* Intent Segmented Selector */}
         <div className="space-y-1">
-          <Label className="text-xs font-medium text-[#1d1d1f]">Inquiry Type</Label>
-          <div className="grid grid-cols-4 gap-1 p-1 rounded-full bg-black/[0.04]">
+          <Label className="text-xs font-medium text-[#1d1d1f]">Buy or hire *</Label>
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-black/[0.04]">
             {intents.map((item) => (
               <button
                 key={item}
                 type="button"
+                aria-pressed={selectedIntent === item}
                 onClick={() => setSelectedIntent(item)}
                 className={`h-8 rounded-full text-xs font-medium transition-all ${
                   selectedIntent === item
@@ -189,10 +217,22 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
           </div>
         </div>
 
-        {/* Service Line */}
+        <div className="space-y-1">
+          <Label htmlFor="quote-machine" className="text-xs font-medium text-[#1d1d1f]">
+            Machine or product required *
+          </Label>
+          <Input
+            id="quote-machine"
+            name="machine"
+            required
+            placeholder="e.g. excavator, jaw crusher, steel product, industrial chemical"
+            className="h-10 rounded-xl text-xs bg-[#fbfbfd] border-black/[0.08] focus:border-[#0071e3]"
+          />
+        </div>
+
         <div className="space-y-1">
           <Label htmlFor="quote-service" className="text-xs font-medium text-[#1d1d1f]">
-            Machinery Category
+            Business division (optional)
           </Label>
           <select
             id="quote-service"
@@ -201,7 +241,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
             onChange={(e) => setSelectedService(e.target.value)}
             className="flex h-10 w-full rounded-xl border border-black/[0.08] bg-[#fbfbfd] px-3 text-xs text-[#1d1d1f] focus:border-[#0071e3] focus:outline-hidden"
           >
-            <option value="">Select machinery category...</option>
+            <option value="">Select a division...</option>
             {services.map((service) => (
               <option key={service.slug} value={service.title}>
                 {service.title}
@@ -210,29 +250,53 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
           </select>
         </div>
 
-        {/* Location */}
+        <div className="space-y-1">
+          <Label htmlFor="quote-capacity" className="text-xs font-medium text-[#1d1d1f]">
+            Required capacity or output *
+          </Label>
+          <Input
+            id="quote-capacity"
+            name="capacity"
+            required
+            placeholder="e.g. 5 TPH, 10 m³/hour, 500 kg/day"
+            className="h-10 rounded-xl text-xs bg-[#fbfbfd] border-black/[0.08] focus:border-[#0071e3]"
+          />
+        </div>
+
         <div className="space-y-1">
           <Label htmlFor="quote-location" className="text-xs font-medium text-[#1d1d1f]">
-            Site / Delivery Location in Zimbabwe
+            Delivery or project location *
           </Label>
           <Input
             id="quote-location"
             name="location"
+            required
             placeholder="e.g. Kadoma Claim, Norton Farm, Harare Site"
             className="h-10 rounded-xl text-xs bg-[#fbfbfd] border-black/[0.08] focus:border-[#0071e3]"
           />
         </div>
 
-        {/* Message */}
+        <div className="space-y-1">
+          <Label htmlFor="quote-date" className="text-xs font-medium text-[#1d1d1f]">
+            Expected purchase or hire date
+          </Label>
+          <Input
+            id="quote-date"
+            name="expectedDate"
+            type="date"
+            className="h-10 rounded-xl text-xs bg-[#fbfbfd] border-black/[0.08] focus:border-[#0071e3]"
+          />
+        </div>
+
         <div className="space-y-1">
           <Label htmlFor="quote-message" className="text-xs font-medium text-[#1d1d1f]">
-            Machine Specifications / Output Requirements
+            Additional requirements
           </Label>
           <Textarea
             id="quote-message"
             name="message"
             rows={3}
-            placeholder="Specify tonnage per hour, duration of hire, diesel or electric..."
+            placeholder="Share specifications, duration, power, fuel, delivery or documentation needs..."
             className="rounded-xl text-xs bg-[#fbfbfd] border-black/[0.08] focus:border-[#0071e3] resize-none"
           />
         </div>
@@ -243,7 +307,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
         disabled={isSubmitting}
         className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-xs font-medium text-white shadow-xs hover:bg-[#333336] transition-colors"
       >
-        <span>{isSubmitting ? "Saving your request..." : "Format Quote on WhatsApp"}</span>
+        <span>{isSubmitting ? "Saving your request..." : "Prepare WhatsApp quote request"}</span>
       </button>
       {submissionError && (
         <p role="alert" className="mt-2 text-center text-xs text-red-600">

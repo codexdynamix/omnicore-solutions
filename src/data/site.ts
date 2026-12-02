@@ -1,9 +1,9 @@
 export const site = {
   name: "Omnicore Solutions",
   shortName: "Omnicore",
-  tagline: "Machinery for Zimbabwe's farms, mines and sites.",
+  tagline: "Machinery and industrial supply for Zimbabwe's farms, mines and worksites.",
   description:
-    "Harare-based supplier of mining equipment, construction machinery hire, hardware, farming plant and industrial machines. Sale, hire and commissioning — nationwide.",
+    "Harare-based supplier of mining and farming equipment, machinery hire, construction hardware, steel and iron products, industrial machinery, chemicals and industrial inputs. Nationwide supply and support.",
   founded: 2024,
   address: {
     line1: "115 Chiremba Road",
@@ -37,11 +37,11 @@ export const nav = [
   { label: "Catalogue", href: "/catalogue" },
   { label: "Hire", href: "/services/hire" },
   { label: "Projects", href: "/projects" },
-  { label: "Insights", href: "/insights" },
+  { label: "Knowledge Centre", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export type ServiceSlug = "mining" | "hardware" | "hire" | "farming" | "industry";
+export type ServiceSlug = "mining" | "hardware" | "hire" | "farming" | "industry" | "chemicals";
 
 export type Service = {
   slug: ServiceSlug;
@@ -63,7 +63,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "mining",
-    title: "Mining Equipment",
+    title: "Omnicore Mining Solutions",
     navLabel: "Mining",
     eyebrow: "Gold · Chrome · Lithium",
     headline: "Plant that turns ore into cashflow.",
@@ -112,12 +112,12 @@ export const services: Service[] = [
   },
   {
     slug: "hardware",
-    title: "Hardware & Construction",
+    title: "Omnicore Construction & Hardware",
     navLabel: "Hardware",
     eyebrow: "Build · Fence · Supply",
     headline: "The hardware that keeps a site moving.",
     summary:
-      "Fence-making machines, block plant, site hardware and construction consumables — priced for Zimbabwe yards that need to produce, not wait on imports.",
+      "Fence-making machines, block plant, steel and iron products, site hardware and construction consumables — supplied for Zimbabwe projects and yards.",
     seoTitle: "Fence Making Machines & Construction Hardware Zimbabwe | Omnicore",
     seoDescription:
       "Fence making machines, barbed wire plant and construction hardware in Harare. Manual, electric and diesel machines with nationwide delivery.",
@@ -126,7 +126,8 @@ export const services: Service[] = [
     bullets: [
       "Manual, electric and diesel fence machines in stock or inbound",
       "Barbed-wire plant for yards that want a second income line",
-      "Construction hardware kitted with the machines they serve",
+      "Steel and iron products for construction and fabrication requirements",
+      "Construction hardware and consumables sourced to specification",
       "Clear USD indicative prices, confirmed on WhatsApp before you pay",
     ],
     keywords: ["fence making machine Zimbabwe", "barbed wire machine Harare"],
@@ -137,6 +138,7 @@ export const services: Service[] = [
       "Barbed wire machines",
       "Block-making plant",
       "Site hardware",
+      "Steel and iron products",
     ],
     faqs: [
       {
@@ -190,13 +192,13 @@ export const services: Service[] = [
       },
       {
         q: "Can I hire for a single day?",
-        a: "Yes for pumps and mixers around a pour. Earthmoving is usually a minimum of a few days once mobilisation is in. We will be direct about what makes commercial sense.",
+        a: "Minimum hire periods depend on the machine and mobilisation. Share the equipment, site and dates and we will confirm the minimum period with the quote.",
       },
     ],
   },
   {
     slug: "farming",
-    title: "Farming Machinery",
+    title: "Omnicore Farming Solutions",
     navLabel: "Farming",
     eyebrow: "Feed · Grain · Ice",
     headline: "Stop buying expensive feed. Start milling it.",
@@ -234,7 +236,7 @@ export const services: Service[] = [
   },
   {
     slug: "industry",
-    title: "Industry & Manufacturing",
+    title: "Omnicore Industrial Machinery",
     navLabel: "Industry",
     eyebrow: "Power · Motors · Plant",
     headline: "The machines behind the machines.",
@@ -267,6 +269,43 @@ export const services: Service[] = [
       {
         q: "Do you import on order?",
         a: "We hold fast-moving items and import the rest. Lead times are quoted in writing with the machine, not after the deposit.",
+      },
+    ],
+  },
+  {
+    slug: "chemicals",
+    title: "Omnicore Chemicals & Industrial Inputs",
+    navLabel: "Chemicals & Inputs",
+    eyebrow: "Chemicals · Consumables · Inputs",
+    headline: "The inputs that keep production moving.",
+    summary:
+      "Industrial chemicals and operating inputs sourced to your application and specification. Share the product name, grade, quantity and delivery location so the team can confirm suitability, documentation, availability and a current quote.",
+    seoTitle: "Industrial Chemicals & Inputs Zimbabwe | Omnicore Solutions",
+    seoDescription:
+      "Enquire about industrial chemicals and operating inputs for Zimbabwe businesses. Product specifications, documentation, availability and delivery are confirmed before order.",
+    image: "/images/industry.jpg",
+    imageAlt: "Industrial machinery and supply products for Zimbabwe workshops",
+    bullets: [
+      "Industrial chemicals and inputs requested by product name or application",
+      "Confirm grade, packaging, quantity and compatibility before ordering",
+      "Ask for current availability, product documentation and delivery lead time",
+      "No substitute is proposed without confirming it against your specification",
+    ],
+    keywords: ["industrial chemicals Zimbabwe", "industrial inputs Harare", "industrial supplies Zimbabwe"],
+    equipment: [
+      "Industrial chemicals",
+      "Process and maintenance inputs",
+      "Workshop consumables",
+      "Special-order industrial supplies",
+    ],
+    faqs: [
+      {
+        q: "What information should I send for a chemical or input enquiry?",
+        a: "Send the product or application, grade or specification, quantity, packaging needs and delivery location. We will confirm availability and the relevant product information before you place an order.",
+      },
+      {
+        q: "Can you recommend a substitute product?",
+        a: "A substitute should only be considered after checking your application and specification. Include any required technical data or product documentation in your enquiry.",
       },
     ],
   },

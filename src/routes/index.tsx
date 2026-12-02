@@ -10,11 +10,11 @@ import { getStoredSiteCopy, getStoredEquipment } from "@/lib/cms-store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Heavy Machinery & Plant Zimbabwe | Omnicore Solutions Harare" },
+      { title: "Omnicore Solutions | Machinery, Hardware & Industrial Supply Zimbabwe" },
       {
         name: "description",
         content:
-          "Direct supply, plant hire, and field commissioning from Cranborne, Harare. Gold wash plants, hammer mills, excavators, and construction hardware across Zimbabwe.",
+          "Mining and farming machinery, construction hardware, steel and iron products, industrial machinery, chemicals and industrial inputs, plus machinery hire from Harare, Zimbabwe.",
       },
     ],
   }),
@@ -94,10 +94,10 @@ function Home() {
           </div>
 
           <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-paper sm:text-6xl lg:text-7xl">
-            {copy.heroHeadline || "Plant for Zimbabwe’s mines, farms and pours."}
+            {copy.heroHeadline || "Supply for Zimbabwe’s mines, farms, workshops and building sites."}
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg">
-            {copy.heroSubheadline || "Gold circuits, fence plant, self-loading mixers, excavators and farm mills — specified in Harare, delivered nationwide, commissioned on the ground."}
+            {copy.heroSubheadline || "Mining and farming machinery, construction hardware, steel and iron products, industrial chemicals and inputs, and plant hire — quoted from Harare for delivery across Zimbabwe."}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -143,9 +143,9 @@ function Home() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Five worlds of plant</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Five business divisions · Dedicated hire service</p>
               <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Not one yellow truck. Five different jobs.
+                One supply partner across industry.
               </h2>
             </div>
             <Link to="/services" className="inline-flex items-center text-sm font-medium text-accent hover:underline">
@@ -216,7 +216,7 @@ function Home() {
               Engineered for Zimbabwe conditions.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              We do not drop crates at the border. Omnicore delivers tested plant configured for local ores, power grids, and haul roads.
+              From plant and machinery to industrial inputs, Omnicore helps specify supply for local applications, power and site conditions.
             </p>
           </div>
 

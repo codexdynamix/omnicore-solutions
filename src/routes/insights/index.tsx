@@ -6,11 +6,11 @@ import { ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/insights/")({
   head: () => ({
     meta: [
-      { title: "Technical Insights & Machinery Economics | Omnicore Solutions Zimbabwe" },
+      { title: "Knowledge Centre & Machinery Buying Guides | Omnicore Solutions Zimbabwe" },
       {
         name: "description",
         content:
-          "Practical engineering notes on wet vs dry plant hire, commercial hammer mills, gold circuit payback and rainy-season site planning in Zimbabwe.",
+          "Machinery buying guides and practical field notes for comparing plant, planning hire, sizing equipment and evaluating mining and farming investments in Zimbabwe.",
       },
     ],
   }),
@@ -23,13 +23,13 @@ function InsightsIndex() {
       {/* Header */}
       <div className="flex flex-col gap-2">
         <p className="text-xs font-semibold tracking-wider text-[#86868b] uppercase">
-          Field Economics & Guides · Cranborne Desk
+          Knowledge Centre · Machinery Buying Guides
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] sm:text-5xl">
-          ROI, uptime and field economics.
+          Make a better equipment decision.
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6e6e73]">
-          How to evaluate wet vs dry plant hire, calculate hammer mill milling payback, and prepare mining claims before the Zimbabwean rainy season.
+          Practical guides to choosing capacity, comparing wet and dry hire, planning delivery and understanding the operating requirements behind a machine purchase.
         </p>
       </div>
 
@@ -71,13 +71,32 @@ function InsightsIndex() {
               </p>
 
               <div className="mt-6 pt-4 border-t border-black/[0.04] flex items-center text-xs font-medium text-[#1d1d1f] group-hover:text-[#0071e3]">
-                <span>Read technical guide</span>
+                <span>Read buying guide</span>
                 <ArrowRight className="size-3.5 ml-1 transition-transform group-hover:translate-x-0.5" />
               </div>
             </div>
           </Link>
         ))}
       </div>
+
+      <section className="mt-12 rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold tracking-tight text-[#1d1d1f]">
+              Need help choosing a machine?
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6e6e73]">
+              Send your application, target output, site location and timing. The Harare desk can help you frame the right questions for a quote.
+            </p>
+          </div>
+          <Link
+            to="/quote"
+            className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[#1d1d1f] px-5 text-xs font-medium text-white hover:bg-[#333336]"
+          >
+            Tell us what you need
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

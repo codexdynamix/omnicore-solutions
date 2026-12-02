@@ -120,7 +120,7 @@ export function SiteHeader() {
 
             <div className="pt-3 pb-1">
               <p className="px-3 text-[11px] font-medium tracking-wider text-[#86868b] uppercase">
-                Specialized Divisions
+                Divisions & Hire
               </p>
             </div>
 
@@ -145,7 +145,7 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-center rounded-full bg-[#1d1d1f] py-2.5 text-xs font-medium text-white shadow-xs"
               >
-                Request a Machine Quote
+                Request a Quote
               </Link>
               <a
                 href={whatsappUrl("Hello Omnicore Harare Desk — I need an equipment quote.")}

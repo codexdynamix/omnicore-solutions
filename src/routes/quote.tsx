@@ -7,11 +7,11 @@ import { ShieldCheck, Clock, Truck } from "lucide-react";
 export const Route = createFileRoute("/quote")({
   head: () => ({
     meta: [
-      { title: "Get a Machinery Quote | Omnicore Solutions Harare" },
+      { title: "Request a Quote | Omnicore Solutions Harare" },
       {
         name: "description",
         content:
-          "Request a machinery quote from Omnicore Solutions. Direct quoting for heavy plant, mining circuits, concrete pump hire and agricultural mills across Zimbabwe.",
+          "Request a quote for mining and farming machinery, construction hardware, steel and iron products, industrial chemicals and inputs, or machinery hire in Zimbabwe.",
       },
     ],
   }),
@@ -29,11 +29,11 @@ function QuotePage() {
           </p>
 
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#1d1d1f] sm:text-5xl">
-            Send the site details. Receive a tender rate.
+            Send the requirement. Get a clear quote.
           </h1>
 
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#6e6e73]">
-            Direct supply or hire. Wet or dry. We respond directly on WhatsApp with current Cranborne stock, freight lead-time, and a transparent rate you can defend in a project budget.
+            Machinery, steel and iron products, industrial chemicals and inputs, or hire. Share the product specification, capacity, site and timing so the Cranborne desk can confirm availability, documentation and delivery before quoting.
           </p>
 
           {/* Value points - Apple clean style */}
@@ -41,18 +41,18 @@ function QuotePage() {
             {[
               {
                 icon: Clock,
-                title: "Under 15-Minute Response",
-                desc: "Direct contact with technical personnel in Cranborne during working hours.",
+                title: "One clear enquiry",
+                desc: "Send the product or machine, capacity, delivery location and timing together.",
               },
               {
                 icon: ShieldCheck,
-                title: "Pre-Tested Machinery",
-                desc: "Every diesel engine, hydraulic circuit and mechanical drive tested before release.",
+                title: "Specifications first",
+                desc: "Product grade, application and equipment requirements are checked before a quote is confirmed.",
               },
               {
                 icon: Truck,
-                title: "Freight Across All Provinces",
-                desc: "Direct lowbed delivery to claims, farms, and infrastructure sites across Zimbabwe.",
+                title: "Delivery considered",
+                desc: "Share your site location so transport, mobilisation and lead time can be included in the quote.",
               },
             ].map((pt) => (
               <div
