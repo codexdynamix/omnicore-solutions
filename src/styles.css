@@ -1023,18 +1023,33 @@ main section[class*="bg-ink"] h4 {
   width: 14%;
 }
 
-.crm-client-table td:nth-child(2) > span:first-child {
-  line-height: 1.3;
+.crm-client-table td:nth-child(2) > span:first-child,
+.crm-client-table td:nth-child(4) > span:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+.crm-client-table td:nth-child(2) > span:first-child {
+  line-height: 1.3;
 }
 
 .crm-client-table td:nth-child(2) > span:nth-child(2) {
   max-width: 100%;
 }
 
-.crm-client-table td:nth-child(3) > span:first-child,
+.crm-client-table td:nth-child(3) > span:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
 .crm-client-table td:nth-child(3) > span:nth-child(2) {
   display: block;
   overflow: hidden;
@@ -1132,10 +1147,12 @@ main section[class*="bg-ink"] h4 {
 .crm-inventory-table td:nth-child(2) > div > div > span:first-child,
 .crm-inventory-table td:nth-child(4) > span:first-child,
 .crm-inventory-table td:nth-child(4) > span:nth-child(2) {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .crm-inventory-table td:nth-child(5) button {
@@ -1212,12 +1229,25 @@ main section[class*="bg-ink"] h4 {
 
 .crm-deployments-table td:nth-child(1) > div > div:last-child > div:nth-child(2) {
   overflow: hidden;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .crm-deployments-table td:nth-child(2) > div,
 .crm-deployments-table td:nth-child(3) > div {
   max-width: 100%;
+}
+
+.crm-deployments-table td:nth-child(2) > div > span:first-child,
+.crm-deployments-table td:nth-child(2) > div > div > span,
+.crm-deployments-table td:nth-child(3) > div > span:nth-child(2),
+.crm-deployments-table td:nth-child(3) > div > span:nth-child(3) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
 }
 
 .crm-deployments-table td:nth-child(3) > div > span:first-child {
@@ -1230,16 +1260,15 @@ main section[class*="bg-ink"] h4 {
 .crm-deployments-table td:nth-child(4) > div > span:nth-child(2) {
   display: block;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .crm-deployments-table td:nth-child(5) > div > span {
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .crm-deployments-table td:nth-child(5) select {
@@ -1294,6 +1323,13 @@ main section[class*="bg-ink"] h4 {
   white-space: nowrap;
 }
 
+.crm-recycle-table td:nth-child(2) > span:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+
 .crm-recycle-table td:last-child button {
   min-height: 2rem !important;
   height: 2rem !important;
@@ -1305,6 +1341,28 @@ main section[class*="bg-ink"] h4 {
 
 @media (min-width: 1400px) {
   .crm-backoffice main .crm-data-table {
+    min-width: 0;
+  }
+}
+
+.crm-backoffice main table.crm-client-table {
+  min-width: 1080px;
+}
+
+.crm-backoffice main table.crm-inventory-table {
+  min-width: 1040px;
+}
+
+.crm-backoffice main table.crm-deployments-table {
+  min-width: 1120px;
+}
+
+.crm-backoffice main table.crm-recycle-table {
+  min-width: 840px;
+}
+
+@media (min-width: 1600px) {
+  .crm-backoffice main table.crm-data-table {
     min-width: 0;
   }
 }
