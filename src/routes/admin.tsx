@@ -1521,12 +1521,12 @@ function AdminBackoffice() {
   });
 
   if (authChecking) {
-    return <div className="min-h-screen flex items-center justify-center bg-[#F5F5F7] text-sm text-[#6E6E73]">Checking CRM administrator session...</div>;
+    return <div className="crm-auth-checking min-h-screen flex items-center justify-center bg-[#F5F5F7] text-sm text-[#6E6E73]">Checking CRM administrator session...</div>;
   }
 
   if (!authenticated) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-[#F5F5F7] px-4">
+      <main className="crm-login min-h-screen flex items-center justify-center bg-[#F5F5F7] px-4">
         <form
           onSubmit={async (event) => {
             event.preventDefault();
@@ -1550,7 +1550,7 @@ function AdminBackoffice() {
               setLoginError(error instanceof Error ? error.message : "Login failed");
             }
           }}
-          className="w-full max-w-sm rounded-2xl border border-black/[0.08] bg-white p-6 shadow-xl"
+          className="crm-login-card w-full max-w-sm rounded-2xl border border-black/[0.08] bg-white p-6 shadow-xl"
         >
           <h1 className="text-xl font-semibold text-[#1D1D1F]">
             {resetMode ? "Reset CRM password" : forgotMode ? "Forgot password" : "Omnicore CRM Admin"}
