@@ -984,28 +984,28 @@ main section[class*="bg-ink"] h4 {
 
 .crm-client-table th:nth-child(1),
 .crm-client-table td:nth-child(1) {
-  width: 4%;
+  width: 5%;
   padding-inline: 0.75rem 0.25rem !important;
 }
 
 .crm-client-table th:nth-child(2),
 .crm-client-table td:nth-child(2) {
-  width: 21%;
+  width: 20%;
 }
 
 .crm-client-table th:nth-child(3),
 .crm-client-table td:nth-child(3) {
-  width: 13%;
+  width: 12%;
 }
 
 .crm-client-table th:nth-child(4),
 .crm-client-table td:nth-child(4) {
-  width: 18%;
+  width: 16%;
 }
 
 .crm-client-table th:nth-child(5),
 .crm-client-table td:nth-child(5) {
-  width: 15%;
+  width: 14%;
 }
 
 .crm-client-table th:nth-child(6),
@@ -1020,7 +1020,7 @@ main section[class*="bg-ink"] h4 {
 
 .crm-client-table th:nth-child(8),
 .crm-client-table td:nth-child(8) {
-  width: 10%;
+  width: 14%;
 }
 
 .crm-client-table td:nth-child(2) > span:first-child {
@@ -1065,7 +1065,7 @@ main section[class*="bg-ink"] h4 {
 
 .crm-backoffice main .crm-data-table {
   width: 100%;
-  min-width: 960px;
+  min-width: 800px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -1075,7 +1075,7 @@ main section[class*="bg-ink"] h4 {
 .crm-data-table th,
 .crm-data-table td {
   min-width: 0;
-  padding: 0.65rem 0.65rem !important;
+  padding: 0.5rem 0.4rem !important;
   line-height: 1.35;
   vertical-align: middle;
 }
@@ -1093,32 +1093,32 @@ main section[class*="bg-ink"] h4 {
 
 .crm-inventory-table th:nth-child(2),
 .crm-inventory-table td:nth-child(2) {
-  width: 24%;
+  width: 23%;
 }
 
 .crm-inventory-table th:nth-child(3),
 .crm-inventory-table td:nth-child(3) {
-  width: 11%;
+  width: 10%;
 }
 
 .crm-inventory-table th:nth-child(4),
 .crm-inventory-table td:nth-child(4) {
-  width: 15%;
+  width: 14%;
 }
 
 .crm-inventory-table th:nth-child(5),
 .crm-inventory-table td:nth-child(5) {
-  width: 16%;
+  width: 15%;
 }
 
 .crm-inventory-table th:nth-child(6),
 .crm-inventory-table td:nth-child(6) {
-  width: 12%;
+  width: 14%;
 }
 
 .crm-inventory-table th:nth-child(7),
 .crm-inventory-table td:nth-child(7) {
-  width: 18%;
+  width: 20%;
 }
 
 .crm-inventory-table td:nth-child(2) > div,
@@ -1163,12 +1163,12 @@ main section[class*="bg-ink"] h4 {
 
 .crm-deployments-table th:nth-child(1),
 .crm-deployments-table td:nth-child(1) {
-  width: 18%;
+  width: 17%;
 }
 
 .crm-deployments-table th:nth-child(2),
 .crm-deployments-table td:nth-child(2) {
-  width: 16%;
+  width: 15%;
 }
 
 .crm-deployments-table th:nth-child(3),
@@ -1183,7 +1183,7 @@ main section[class*="bg-ink"] h4 {
 
 .crm-deployments-table th:nth-child(5),
 .crm-deployments-table td:nth-child(5) {
-  width: 14%;
+  width: 15%;
 }
 
 .crm-deployments-table th:nth-child(6),
@@ -1193,7 +1193,7 @@ main section[class*="bg-ink"] h4 {
 
 .crm-deployments-table th:nth-child(7),
 .crm-deployments-table td:nth-child(7) {
-  width: 17%;
+  width: 18%;
 }
 
 .crm-deployments-table td:nth-child(1) > div,
