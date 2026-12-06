@@ -715,9 +715,24 @@ main section[class*="bg-ink"] h4 {
   color: #fff !important;
 }
 
+.crm-backoffice .crm-sidebar-nav button[aria-current="page"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-left-color: #b6a27a !important;
+  background: #303632 !important;
+  color: #fff !important;
+}
+
+.crm-backoffice .crm-sidebar-nav button[aria-current="page"]:hover {
+  background: #343b36 !important;
+}
+
 .crm-sidebar-nav button svg,
 .crm-sidebar-nav button[aria-current="page"] svg {
   color: #b9b7aa !important;
+}
+
+.crm-backoffice .crm-sidebar-nav button[aria-current="page"] svg {
+  color: #d3c3a0 !important;
 }
 
 .crm-sidebar-nav button > span[class*="rounded-full"] {
