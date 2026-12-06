@@ -2229,7 +2229,7 @@ function AdminBackoffice() {
             {/* Client table */}
             <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)]">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="crm-client-table w-full text-left text-xs">
                     <thead>
                       <tr className="border-b border-black/[0.06] bg-[#FBFBFC] text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
                         <th className="w-10 py-3 pl-4 pr-1">
