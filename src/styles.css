@@ -990,27 +990,27 @@ main section[class*="bg-ink"] h4 {
 
 .crm-client-table th:nth-child(2),
 .crm-client-table td:nth-child(2) {
-  width: 20%;
+  width: 21%;
 }
 
 .crm-client-table th:nth-child(3),
 .crm-client-table td:nth-child(3) {
-  width: 14%;
+  width: 13%;
 }
 
 .crm-client-table th:nth-child(4),
 .crm-client-table td:nth-child(4) {
-  width: 20%;
+  width: 18%;
 }
 
 .crm-client-table th:nth-child(5),
 .crm-client-table td:nth-child(5) {
-  width: 14%;
+  width: 15%;
 }
 
 .crm-client-table th:nth-child(6),
 .crm-client-table td:nth-child(6) {
-  width: 10%;
+  width: 11%;
 }
 
 .crm-client-table th:nth-child(7),
@@ -1059,6 +1059,242 @@ main section[class*="bg-ink"] h4 {
 
 @media (min-width: 1024px) {
   .crm-backoffice main .crm-client-table {
+    min-width: 0;
+  }
+}
+
+.crm-backoffice main .crm-data-table {
+  width: 100%;
+  min-width: 960px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem !important;
+}
+
+.crm-data-table th,
+.crm-data-table td {
+  min-width: 0;
+  padding: 0.65rem 0.65rem !important;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.crm-data-table th {
+  font-size: 0.6875rem !important;
+  letter-spacing: 0.055em !important;
+  line-height: 1.25;
+}
+
+.crm-inventory-table th:nth-child(1),
+.crm-inventory-table td:nth-child(1) {
+  width: 4%;
+}
+
+.crm-inventory-table th:nth-child(2),
+.crm-inventory-table td:nth-child(2) {
+  width: 24%;
+}
+
+.crm-inventory-table th:nth-child(3),
+.crm-inventory-table td:nth-child(3) {
+  width: 11%;
+}
+
+.crm-inventory-table th:nth-child(4),
+.crm-inventory-table td:nth-child(4) {
+  width: 15%;
+}
+
+.crm-inventory-table th:nth-child(5),
+.crm-inventory-table td:nth-child(5) {
+  width: 16%;
+}
+
+.crm-inventory-table th:nth-child(6),
+.crm-inventory-table td:nth-child(6) {
+  width: 12%;
+}
+
+.crm-inventory-table th:nth-child(7),
+.crm-inventory-table td:nth-child(7) {
+  width: 18%;
+}
+
+.crm-inventory-table td:nth-child(2) > div,
+.crm-inventory-table td:nth-child(2) > div > div {
+  min-width: 0;
+}
+
+.crm-inventory-table td:nth-child(2) > div > div > span:first-child,
+.crm-inventory-table td:nth-child(4) > span:first-child,
+.crm-inventory-table td:nth-child(4) > span:nth-child(2) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crm-inventory-table td:nth-child(5) button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.crm-inventory-table td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.crm-inventory-table td:last-child > div {
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+}
+
+.crm-inventory-table td:last-child button {
+  min-height: 2rem !important;
+  height: 2rem !important;
+  padding: 0.25rem 0.5rem !important;
+}
+
+.crm-inventory-table td:last-child button:last-child {
+  width: 2rem !important;
+  padding: 0 !important;
+}
+
+.crm-deployments-table th:nth-child(1),
+.crm-deployments-table td:nth-child(1) {
+  width: 18%;
+}
+
+.crm-deployments-table th:nth-child(2),
+.crm-deployments-table td:nth-child(2) {
+  width: 16%;
+}
+
+.crm-deployments-table th:nth-child(3),
+.crm-deployments-table td:nth-child(3) {
+  width: 15%;
+}
+
+.crm-deployments-table th:nth-child(4),
+.crm-deployments-table td:nth-child(4) {
+  width: 10%;
+}
+
+.crm-deployments-table th:nth-child(5),
+.crm-deployments-table td:nth-child(5) {
+  width: 14%;
+}
+
+.crm-deployments-table th:nth-child(6),
+.crm-deployments-table td:nth-child(6) {
+  width: 10%;
+}
+
+.crm-deployments-table th:nth-child(7),
+.crm-deployments-table td:nth-child(7) {
+  width: 17%;
+}
+
+.crm-deployments-table td:nth-child(1) > div,
+.crm-deployments-table td:nth-child(1) > div > div:last-child {
+  min-width: 0;
+}
+
+.crm-deployments-table td:nth-child(1) > div > div:last-child {
+  flex: 1;
+}
+
+.crm-deployments-table td:nth-child(1) > div > div:last-child > div:nth-child(2) {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.crm-deployments-table td:nth-child(2) > div,
+.crm-deployments-table td:nth-child(3) > div {
+  max-width: 100%;
+}
+
+.crm-deployments-table td:nth-child(3) > div > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crm-deployments-table td:nth-child(4) > div > span:first-child {
+  white-space: nowrap;
+}
+
+.crm-deployments-table td:nth-child(5) > div > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crm-deployments-table td:nth-child(5) select {
+  width: 100%;
+  min-width: 0;
+  height: 2rem !important;
+  min-height: 2rem !important;
+  padding: 0.25rem 1.25rem 0.25rem 0.4rem !important;
+  font-size: 0.6875rem !important;
+}
+
+.crm-deployments-table td:last-child > div {
+  flex-wrap: nowrap;
+  gap: 0.2rem;
+}
+
+.crm-deployments-table td:last-child :is(button, a) {
+  flex: 0 0 1.875rem;
+  width: 1.875rem !important;
+  height: 1.875rem !important;
+}
+
+.crm-recycle-table th:nth-child(1),
+.crm-recycle-table td:nth-child(1) {
+  width: 4%;
+}
+
+.crm-recycle-table th:nth-child(2),
+.crm-recycle-table td:nth-child(2) {
+  width: 39%;
+}
+
+.crm-recycle-table th:nth-child(3),
+.crm-recycle-table td:nth-child(3) {
+  width: 16%;
+}
+
+.crm-recycle-table th:nth-child(4),
+.crm-recycle-table td:nth-child(4) {
+  width: 20%;
+}
+
+.crm-recycle-table th:nth-child(5),
+.crm-recycle-table td:nth-child(5) {
+  width: 21%;
+}
+
+.crm-recycle-table td:nth-child(2) > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crm-recycle-table td:last-child button {
+  min-height: 2rem !important;
+  height: 2rem !important;
+}
+
+.crm-recycle-table td:last-child button[title="Delete forever"] {
+  width: 2rem !important;
+}
+
+@media (min-width: 1400px) {
+  .crm-backoffice main .crm-data-table {
     min-width: 0;
   }
 }

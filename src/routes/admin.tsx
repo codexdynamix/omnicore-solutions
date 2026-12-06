@@ -2229,7 +2229,7 @@ function AdminBackoffice() {
             {/* Client table */}
             <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)]">
                 <div className="overflow-x-auto">
-                  <table className="crm-client-table w-full text-left text-xs">
+                  <table className="crm-data-table crm-client-table w-full text-left text-xs">
                     <thead>
                       <tr className="border-b border-black/[0.06] bg-[#FBFBFC] text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
                         <th className="w-10 py-3 pl-4 pr-1">
@@ -3627,7 +3627,7 @@ function AdminBackoffice() {
             {/* Clean Products Table */}
             <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)]">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="crm-data-table crm-inventory-table w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-black/[0.06] bg-[#FBFBFC] text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
                       <th className="w-10 py-3 pl-4 pr-1">
@@ -6095,7 +6095,7 @@ function AdminBackoffice() {
               /* =============================================================== */
               <div className="rounded-2xl border border-black/[0.08] bg-white shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="crm-data-table crm-deployments-table w-full text-left text-xs">
                     <thead>
                       <tr className="border-b border-black/[0.06] bg-[#FBFBFC] text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
                         <th className="py-3 pl-4 pr-3">Machine / Plant</th>
@@ -7122,7 +7122,7 @@ function AdminBackoffice() {
 
             <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)]">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="crm-data-table crm-recycle-table w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-black/[0.06] bg-[#FBFBFC] text-[11px] font-semibold uppercase tracking-wider text-[#86868B]">
                       <th className="w-10 py-3 pl-4 pr-1">
