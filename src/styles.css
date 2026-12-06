@@ -100,6 +100,62 @@
     scroll-behavior: auto;
   }
 
+  /* Public brand system */
+  :root {
+    --brand-ink: #171a18;
+    --brand-charcoal: #202521;
+    --brand-ivory: #f7f7f3;
+    --brand-line: rgba(23, 26, 24, 0.10);
+    --brand-muted: #697168;
+    --brand-gold: #9d8963;
+  }
+
+  body {
+    background: var(--brand-ivory);
+    color: var(--brand-ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid rgba(82, 123, 96, 0.72);
+    outline-offset: 3px;
+  }
+
+  header.sticky {
+    border-bottom-color: var(--brand-line) !important;
+    background: rgba(247, 247, 243, 0.92) !important;
+  }
+
+  main article.rounded-3xl,
+  main [class*="rounded-3xl"][class*="border"] {
+    border-color: var(--brand-line) !important;
+  }
+
+  main h1,
+  main h2,
+  main h3 {
+    color: var(--brand-ink);
+  }
+
+  main section.bg-ink h1,
+  main section.bg-ink h2,
+  main section.bg-ink h3,
+  main section.bg-ink h4,
+  main section.bg-ink p,
+  main section[class*="bg-ink"] h1,
+  main section[class*="bg-ink"] h2,
+  main section[class*="bg-ink"] h3,
+  main section[class*="bg-ink"] h4 {
+    color: inherit;
+  }
+
   *,
   *::before,
   *::after {

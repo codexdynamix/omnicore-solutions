@@ -2004,10 +2004,10 @@ function AdminBackoffice() {
                             href={whatsappUrl(tmpl.text)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between rounded-lg border border-black/[0.06] bg-white p-2.5 text-left text-[11px] font-medium text-[#1D1D1F] hover:border-[#1fa855] hover:bg-emerald-50/30"
+                            className="flex items-center justify-between rounded-lg border border-black/[0.06] bg-white p-2.5 text-left text-[11px] font-medium text-[#1D1D1F] hover:border-[#aab8af] hover:bg-[#f5f7f5]"
                           >
                             <span>{tmpl.label}</span>
-                            <WhatsAppIcon className="ml-1 size-3 shrink-0 text-[#1fa855]" />
+                            <WhatsAppIcon className="ml-1 size-3 shrink-0" />
                           </a>
                         ))}
                       </div>
@@ -2376,7 +2376,7 @@ function AdminBackoffice() {
                                     )}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex size-7 items-center justify-center rounded-lg text-[#1fa855] hover:bg-[#1fa855]/10"
+                                    className="flex size-7 items-center justify-center rounded-lg text-[#45594d] hover:bg-[#eef2ef]"
                                     title="WhatsApp Client"
                                   >
                                     <WhatsAppIcon className="size-3.5" />
@@ -2580,7 +2580,7 @@ function AdminBackoffice() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center justify-center rounded-full border border-black/[0.08] px-4 text-[#1fa855] hover:bg-emerald-50"
+                      className="inline-flex h-11 items-center justify-center rounded-full border border-black/[0.08] px-4 text-[#45594d] hover:bg-[#f2f5f2]"
                     >
                       <WhatsAppIcon className="size-4" />
                     </a>
@@ -3475,7 +3475,7 @@ function AdminBackoffice() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1fa855] text-xs font-semibold text-white shadow-xs hover:bg-[#1b934b] transition-all"
+                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-black/[0.10] bg-white text-xs font-semibold text-[#26312b] shadow-sm hover:bg-[#f5f7f5] transition-all"
                       >
                         <WhatsAppIcon className="size-4" />
                         <span>Send Client Spec Sheet</span>
@@ -5614,13 +5614,13 @@ function AdminBackoffice() {
 
                   {/* PREVIEW CONTAINER 3: WHATSAPP DESK */}
                   {cmsPreviewTab === "whatsapp" && (
-                    <div className="rounded-2xl bg-[#E8F5E9] p-4 border border-[#A5D6A7] space-y-3">
+                    <div className="rounded-2xl bg-[#f5f7f5] p-4 border border-[#dde5df] space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <WhatsAppIcon className="size-4 text-[#1FA855]" />
-                          <span className="text-xs font-bold text-[#1B5E20]">Harare WhatsApp Desk</span>
+                          <WhatsAppIcon className="size-4" />
+                          <span className="text-xs font-bold text-[#26312b]">Harare WhatsApp Desk</span>
                         </div>
-                        <span className="text-[10px] font-medium text-[#2E7D32]">
+                        <span className="text-[10px] font-medium text-[#68756c]">
                           Active Ã‚Â· +{cmsForm.whatsappNumber}
                         </span>
                       </div>
@@ -5629,7 +5629,7 @@ function AdminBackoffice() {
                         <span className="text-[9px] font-bold text-[#6E6E73] uppercase tracking-wide">
                           Pre-Filled User Message:
                         </span>
-                        <div className="rounded-lg bg-[#F1F8E9] p-2 text-xs text-[#1B5E20] italic border-l-2 border-[#1FA855]">
+                        <div className="rounded-lg bg-white p-2 text-xs text-[#45594d] italic border-l-2 border-[#aab8af]">
                           "{cmsForm.whatsappMessage || "Hello Omnicore Harare Desk Ã¢â‚¬â€ I would like an equipment quote."}"
                         </div>
                         <p className="text-[10px] text-[#6E6E73]">
@@ -5640,7 +5640,7 @@ function AdminBackoffice() {
                       {/* Floating pill preview */}
                       <div className="flex items-center justify-between pt-1">
                         <span className="text-[10px] text-[#6E6E73]">Website Floating FAB:</span>
-                        <div className="inline-flex items-center gap-2 rounded-full bg-[#1FA855] px-3 py-1.5 text-white shadow-xs">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-[#dbe3dd] bg-white px-3 py-1.5 text-[#26312b] shadow-xs">
                           <WhatsAppIcon className="size-3.5" />
                           <span className="text-[10px] font-bold leading-tight">WhatsApp Desk</span>
                         </div>
@@ -5650,7 +5650,7 @@ function AdminBackoffice() {
                         href={`https://wa.me/${cmsForm.whatsappNumber}?text=${encodeURIComponent(cmsForm.whatsappMessage)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block w-full text-center rounded-xl bg-[#1FA855] py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1B934B] transition-all"
+                        className="block w-full text-center rounded-xl border border-black/[0.10] bg-white py-2 text-xs font-semibold text-[#26312b] shadow-xs hover:bg-[#f5f7f5] transition-all"
                       >
                         Test WhatsApp Link Ã¢â€ â€”
                       </a>

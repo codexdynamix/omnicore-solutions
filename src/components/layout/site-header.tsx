@@ -68,7 +68,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <a
             href={whatsappUrl("Hello Omnicore Harare Desk — I need a quote.")}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#1fa855] px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1b934b] active:scale-95"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-black/[0.09] bg-white px-3 py-1.5 text-xs font-semibold text-[#1d1d1f] shadow-sm transition-all hover:border-black/[0.16] active:scale-95"
           >
             <WhatsAppIcon className="size-3.5 shrink-0" />
             <span>Harare Desk</span>
@@ -151,10 +151,10 @@ export function SiteHeader() {
               </Link>
               <a
                 href={whatsappUrl("Hello Omnicore Harare Desk — I need an equipment quote.")}
-                className="flex items-center justify-center gap-1.5 rounded-full bg-[#25D366]/10 py-2.5 text-xs font-medium text-[#0f5132] border border-[#25D366]/20"
+                className="flex items-center justify-center gap-2 rounded-full border border-black/[0.10] bg-white py-2.5 text-xs font-semibold text-[#1d1d1f]"
               >
-                <span className="size-1.5 rounded-full bg-[#25D366]" />
-                <span>Chat on WhatsApp</span>
+                <WhatsAppIcon className="size-4 shrink-0" />
+                <span>Message Harare Desk</span>
               </a>
             </div>
           </nav>

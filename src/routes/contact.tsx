@@ -241,7 +241,7 @@ function ContactPage() {
             </a>
             <a
               href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent("Hello! I am planning to visit the Cranborne yard today.")}`}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#1fa855] px-5 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(31,168,85,0.25)] hover:bg-[#1b934b] transition-all active:scale-95"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-black/[0.10] bg-white px-5 text-xs font-semibold text-[#1d1d1f] shadow-sm hover:bg-[#f7f7f5] transition-all active:scale-95"
             >
               <WhatsAppIcon className="size-4 shrink-0" />
               <span>Notify Yard on WhatsApp</span>

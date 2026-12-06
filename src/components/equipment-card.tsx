@@ -121,7 +121,7 @@ export function EquipmentCard({ item }: { item: Equipment }) {
 
               <a
                 href={whatsappUrl(message)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#1fa855]/12 hover:bg-[#1fa855] text-[#1b7a40] hover:text-white px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.09] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1d1d1f] shadow-sm transition-all hover:border-black/[0.16] hover:bg-[#f7f7f5] active:scale-95"
                 title="Inquire on WhatsApp"
               >
                 <WhatsAppIcon className="size-3.5 shrink-0" />

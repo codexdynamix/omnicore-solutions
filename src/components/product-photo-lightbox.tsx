@@ -306,7 +306,7 @@ export function ProductPhotoLightbox({
             <span className="font-semibold text-white">{title}</span>
             {spec && <span className="text-white/60">· {spec}</span>}
             {price && (
-              <span className="rounded-full bg-[#1FA855]/20 text-[#25D366] px-2.5 py-0.5 font-semibold text-[11px] border border-[#1FA855]/30">
+              <span className="rounded-full bg-[#f1f3ef] px-2.5 py-0.5 text-[11px] font-semibold text-[#4d5a52] border border-[#dde4de]">
                 {price}
               </span>
             )}

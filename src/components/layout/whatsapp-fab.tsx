@@ -18,12 +18,12 @@ export function WhatsappFab() {
       <a
         href={url}
         aria-label="Chat on WhatsApp with Harare Desk"
-        className="group relative flex items-center gap-3 rounded-full bg-[#1fa855] px-4 py-2.5 text-white shadow-[0_6px_20px_rgba(31,168,85,0.35)] border border-[#1b934b] transition-all duration-300 hover:scale-105 hover:bg-[#1b934b] active:scale-95"
+        className="group relative flex items-center gap-3 rounded-full border border-black/[0.10] bg-white px-3 py-2 text-[#1d1d1f] shadow-[0_10px_35px_rgba(20,17,14,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(20,17,14,0.20)] active:scale-95"
       >
-        <WhatsAppIcon className="size-5 shrink-0 text-white" />
-        <span className="text-[12px] font-bold text-white tracking-tight leading-none">
-          WhatsApp Desk
+        <span className="flex size-8 items-center justify-center rounded-full bg-[#f2f5f2]">
+          <WhatsAppIcon className="size-5 shrink-0" />
         </span>
+        <span className="pr-1 text-xs font-semibold tracking-tight leading-none">Message desk</span>
       </a>
     </aside>
   );

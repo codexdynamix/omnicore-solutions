@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { whatsappUrl } from "@/data/site";
-import { WhatsAppBadge, WhatsAppIcon } from "@/components/ui/official-badges";
+import { WhatsAppIcon } from "@/components/ui/official-badges";
 import { crmApi, type PublicQuoteLead } from "@/lib/crm-api";
 import { useSiteCopy } from "@/lib/cms-store";
 
@@ -119,7 +119,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
         <div className="mt-6 flex flex-col gap-2.5 max-w-xs mx-auto">
           <a
             href={waUrl}
-            className="flex items-center justify-center gap-2 rounded-full bg-[#1fa855] py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_4px_14px_rgba(31,168,85,0.25)] hover:bg-[#1b934b] transition-all active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-full border border-black/[0.10] bg-white py-3 text-xs sm:text-sm font-semibold text-[#1d1d1f] shadow-sm hover:bg-[#f7f7f5] transition-all active:scale-95"
           >
             <WhatsAppIcon className="size-5 shrink-0" />
             <span>Launch WhatsApp Desk</span>
@@ -151,7 +151,10 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
             Submit to save your enquiry with the quote desk and prepare a WhatsApp message.
           </p>
         </div>
-        <WhatsAppBadge compact label="Live Desk" />
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#68756c]">
+          <span className="size-2 rounded-full bg-[#527b60] shadow-[0_0_0_3px_rgba(82,123,96,0.10)]" />
+          Live desk
+        </div>
       </div>
 
       <div className="mt-6 space-y-4">

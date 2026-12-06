@@ -88,7 +88,7 @@ function Home() {
         <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-paper/15 bg-ink/40 px-3.5 py-1.5 text-xs font-medium text-paper/90 backdrop-blur-sm">
-              <span className="size-2 rounded-full bg-whatsapp" />
+              <span className="size-2 rounded-full bg-[#b7a889]" />
               {copy.heroBadge || "Cranborne yard · 115 Chiremba Road, Harare"}
             </div>
           </div>
@@ -103,7 +103,7 @@ function Home() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={`https://wa.me/${copy.whatsappNumber || site.whatsappNumber}?text=${encodeURIComponent(copy.whatsappMessage || "Hello Omnicore Harare Desk — I need a fast quote for machinery.")}`}
-              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-whatsapp px-6 text-sm font-semibold text-paper transition-transform hover:brightness-110 active:scale-95"
+              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-paper/20 bg-paper px-6 text-sm font-semibold text-ink shadow-sm transition-transform hover:bg-card active:scale-95"
             >
               <WhatsAppIcon className="size-5 shrink-0" />
               {copy.heroCtaPrimary || "Chat on WhatsApp"}
@@ -266,7 +266,7 @@ function Home() {
               <div key={hub.city} className="rounded-2xl border border-paper/10 bg-paper/5 p-5">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-semibold">{hub.city}</h4>
-                  <span className="size-2 rounded-full bg-whatsapp" />
+                  <span className="size-2 rounded-full bg-[#b7a889]" />
                 </div>
                 <p className="mt-1 text-xs font-medium text-paper/70">{hub.focus}</p>
                 <p className="mt-2 text-xs leading-relaxed text-paper/55">{hub.desc}</p>
@@ -278,7 +278,7 @@ function Home() {
 
       <section className="border-t border-border bg-paper py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <span className="inline-block rounded-full bg-whatsapp/12 px-4 py-1 text-xs font-semibold text-whatsapp">
+          <span className="inline-block border-b border-black/[0.10] pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Fast turnaround · Direct Harare support
           </span>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -290,7 +290,7 @@ function Home() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={whatsappUrl("Hello Omnicore Harare Desk — I need a fast quote.")}
-              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-whatsapp px-7 text-sm font-semibold text-paper hover:brightness-110"
+              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-black/[0.10] bg-white px-7 text-sm font-semibold text-foreground shadow-sm hover:bg-[#f7f7f5]"
             >
               <WhatsAppIcon className="size-5 shrink-0" />
               WhatsApp Harare Desk

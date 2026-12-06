@@ -37,13 +37,15 @@ export function WhatsAppBadge({ className, label = "WhatsApp", compact = false }
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full font-semibold transition-all duration-200 shadow-2xs",
-        "bg-[#1fa855] text-white hover:bg-[#1b934b] active:scale-95 border border-[#1b934b]",
-        compact ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-xs sm:text-sm",
+        "inline-flex items-center gap-2 font-medium transition-colors",
+        "text-[#26312b]",
+        compact ? "text-xs" : "text-xs sm:text-sm",
         className,
       )}
     >
-      <WhatsAppIcon className={compact ? "size-3.5 shrink-0" : "size-4 shrink-0"} />
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[#dfe5e1] bg-white shadow-sm">
+        <WhatsAppIcon className={compact ? "size-3.5 shrink-0" : "size-4 shrink-0"} />
+      </span>
       <span className="tracking-tight">{label}</span>
     </span>
   );
@@ -128,8 +130,8 @@ export function ChatBadge({ className, label = "Live Chat", compact = false }: B
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full font-semibold transition-all duration-200 shadow-2xs",
-        "bg-[#1fa855] text-white hover:bg-[#1b934b] active:scale-95 border border-[#1b934b]",
+        "inline-flex items-center gap-2 rounded-full font-semibold transition-colors",
+        "border border-[#dde4de] bg-white text-[#26312b]",
         compact ? "px-3 py-1 text-xs" : "px-4 py-2 text-xs sm:text-sm",
         className,
       )}

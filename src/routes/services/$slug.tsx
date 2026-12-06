@@ -69,7 +69,7 @@ function ServicePage() {
             </Link>
             <a
               href={whatsappUrl(`Hello Omnicore Harare Desk, I need a direct quote for ${service.title}.`)}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1fa855] px-5 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(31,168,85,0.25)] transition-all hover:bg-[#1b934b] active:scale-95"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-black/[0.10] bg-white px-5 text-xs font-semibold text-[#1d1d1f] shadow-sm transition-all hover:bg-[#f7f7f5] active:scale-95"
             >
               <WhatsAppIcon className="size-4 shrink-0" />
               <span>Chat on WhatsApp</span>
