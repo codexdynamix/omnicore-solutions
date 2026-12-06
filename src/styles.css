@@ -1227,10 +1227,25 @@ main section[class*="bg-ink"] h4 {
   flex: 1;
 }
 
+.crm-deployments-table td:nth-child(1) > div > div:last-child > div:first-child > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
 .crm-deployments-table td:nth-child(1) > div > div:last-child > div:nth-child(2) {
+  display: flex;
+  flex-wrap: wrap;
   overflow: hidden;
   white-space: normal;
-  overflow-wrap: anywhere;
+}
+
+.crm-deployments-table td:nth-child(1) > div > div:last-child > div:nth-child(2) > span {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .crm-deployments-table td:nth-child(2) > div,
