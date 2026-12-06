@@ -962,24 +962,24 @@ main section[class*="bg-ink"] h4 {
 }
 
 .crm-backoffice main .crm-client-table {
-  min-width: 800px;
+  min-width: 960px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.8125rem !important;
+  font-size: 0.875rem !important;
 }
 
 .crm-client-table th,
 .crm-client-table td {
   vertical-align: middle;
-  padding: 0.5rem 0.4rem !important;
+  padding: 0.75rem 0.65rem !important;
   line-height: 1.35;
 }
 
 .crm-client-table th {
-  font-size: 0.6875rem !important;
-  letter-spacing: 0.055em !important;
-  line-height: 1.25;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.045em !important;
+  line-height: 1.3;
 }
 
 .crm-client-table th:nth-child(1),
@@ -1068,25 +1068,25 @@ main section[class*="bg-ink"] h4 {
 
 .crm-backoffice main .crm-data-table {
   width: 100%;
-  min-width: 800px;
+  min-width: 960px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.8125rem !important;
+  font-size: 0.875rem !important;
 }
 
 .crm-data-table th,
 .crm-data-table td {
   min-width: 0;
-  padding: 0.5rem 0.4rem !important;
+  padding: 0.75rem 0.65rem !important;
   line-height: 1.35;
   vertical-align: middle;
 }
 
 .crm-data-table th {
-  font-size: 0.6875rem !important;
-  letter-spacing: 0.055em !important;
-  line-height: 1.25;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.045em !important;
+  line-height: 1.3;
 }
 
 .crm-inventory-table th:nth-child(1),
@@ -1307,4 +1307,68 @@ main section[class*="bg-ink"] h4 {
   .crm-backoffice main .crm-data-table {
     min-width: 0;
   }
+}
+
+.crm-backoffice main .crm-cms-hero-section {
+  border-color: #dfe5df !important;
+  border-radius: 0.9rem !important;
+  box-shadow: 0 4px 16px rgba(32, 37, 33, 0.045) !important;
+}
+
+.crm-cms-hero-section .crm-cms-field-group {
+  padding: 1rem;
+  border: 1px solid #e2e8e2;
+  border-radius: 0.75rem;
+  background: #f7f9f6;
+}
+
+.crm-backoffice main .crm-cms-form label {
+  display: block;
+  color: #536258 !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+}
+
+.crm-backoffice main .crm-cms-form :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select,
+  textarea
+) {
+  min-height: 2.75rem !important;
+  padding: 0.65rem 0.8rem !important;
+  border: 1px solid #c5d0c7 !important;
+  border-radius: 0.55rem !important;
+  background: #fff !important;
+  color: #202721 !important;
+  font-size: 0.875rem !important;
+  font-weight: 500;
+  line-height: 1.45;
+  box-shadow: 0 1px 2px rgba(32, 39, 33, 0.035);
+}
+
+.crm-backoffice main .crm-cms-form textarea {
+  min-height: 7rem !important;
+  resize: vertical;
+}
+
+.crm-backoffice main .crm-cms-form :is(input, textarea)::placeholder {
+  color: #89938b !important;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.crm-backoffice main .crm-cms-form :is(input, select, textarea):focus-visible {
+  border-color: #527b60 !important;
+  outline: 3px solid rgb(82 123 96 / 16%) !important;
+  outline-offset: 1px;
+  background: #fff !important;
+  box-shadow: 0 0 0 1px rgba(82, 123, 96, 0.08);
+}
+
+.crm-backoffice main .crm-cms-stat-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }

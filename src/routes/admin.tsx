@@ -4270,7 +4270,7 @@ function AdminBackoffice() {
                 <form onSubmit={handleSaveSiteCopy} className="crm-cms-form space-y-6">
                   {/* Category 1: Hero & Brand */}
                   {(cmsCategory === "hero" || cmsCategory === "all" || cmsSearch) && (
-                    <div className="rounded-3xl border border-black/[0.06] bg-white p-5 sm:p-7 shadow-xs space-y-5">
+                    <div className="crm-cms-hero-section rounded-3xl border border-black/[0.06] bg-white p-5 sm:p-7 shadow-xs space-y-5">
                       <div className="flex items-center justify-between pb-3.5 border-b border-black/[0.05]">
                         <div className="flex items-center gap-2.5">
                           <div className="flex size-8 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
@@ -4291,7 +4291,7 @@ function AdminBackoffice() {
                       </div>
 
                       {/* Brand Row: Multi-column */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+                      <div className="crm-cms-field-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
                         <div>
                           <label className="font-semibold text-[#1D1D1F] text-xs block mb-1">
                             Company Legal Name
@@ -4343,7 +4343,7 @@ function AdminBackoffice() {
                       </div>
 
                       {/* Announcement & Yard Badge Row */}
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                      <div className="crm-cms-field-group grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                         <div>
                           <label className="font-semibold text-[#1D1D1F] text-xs block mb-1">
                             Top Yard & Operational Announcement Banner
@@ -4371,7 +4371,7 @@ function AdminBackoffice() {
                       </div>
 
                       {/* Headlines Row */}
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+                      <div className="crm-cms-field-group grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
                         <div className="lg:col-span-6 space-y-1">
                           <label className="font-semibold text-[#1D1D1F] text-xs block">
                             Homepage Hero Headline
@@ -4405,7 +4405,7 @@ function AdminBackoffice() {
                       </div>
 
                       {/* Action CTA Buttons */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div className="crm-cms-field-group grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                         <div>
                           <label className="font-semibold text-[#1D1D1F] text-xs block mb-1">
                             Primary CTA Button (WhatsApp Direct)
@@ -4445,88 +4445,112 @@ function AdminBackoffice() {
                       </div>
 
                       {/* 4 Quick Stats Highlights - Full Responsive 4-Column Grid */}
-                      <div className="pt-3 border-t border-black/[0.05]">
+                      <div className="crm-cms-field-group">
                         <p className="font-semibold text-[#1D1D1F] text-xs mb-2.5">
                           Homepage 4 Statistics Highlights
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                           <div className="rounded-2xl border border-black/[0.06] bg-[#F9F9FA] p-3 space-y-2">
                             <span className="text-[10px] font-bold text-[#86868B] uppercase tracking-wider">Stat 1</span>
-                            <div className="space-y-1.5">
-                              <input
-                                type="text"
-                                placeholder="Label (e.g. Harare hub)"
-                                value={cmsForm.stat1Label}
-                                onChange={(e) => updateCmsField("stat1Label", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
-                              />
-                              <input
-                                type="text"
-                                placeholder="Detail (e.g. Cranborne yard)"
-                                value={cmsForm.stat1Detail}
-                                onChange={(e) => updateCmsField("stat1Detail", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
-                              />
+                            <div className="grid grid-cols-1 gap-2">
+                              <label className="crm-cms-stat-field">
+                                Label
+                                <input
+                                  type="text"
+                                  placeholder="e.g. Harare hub"
+                                  value={cmsForm.stat1Label}
+                                  onChange={(e) => updateCmsField("stat1Label", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
+                                />
+                              </label>
+                              <label className="crm-cms-stat-field">
+                                Detail
+                                <input
+                                  type="text"
+                                  placeholder="e.g. Cranborne yard"
+                                  value={cmsForm.stat1Detail}
+                                  onChange={(e) => updateCmsField("stat1Detail", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
+                                />
+                              </label>
                             </div>
                           </div>
 
                           <div className="rounded-2xl border border-black/[0.06] bg-[#F9F9FA] p-3 space-y-2">
                             <span className="text-[10px] font-bold text-[#86868B] uppercase tracking-wider">Stat 2</span>
-                            <div className="space-y-1.5">
-                              <input
-                                type="text"
-                                placeholder="Label (e.g. 1Ã¢â‚¬â€œ25 TPH)"
-                                value={cmsForm.stat2Label}
-                                onChange={(e) => updateCmsField("stat2Label", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
-                              />
-                              <input
-                                type="text"
-                                placeholder="Detail (e.g. Gold circuits)"
-                                value={cmsForm.stat2Detail}
-                                onChange={(e) => updateCmsField("stat2Detail", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
-                              />
+                            <div className="grid grid-cols-1 gap-2">
+                              <label className="crm-cms-stat-field">
+                                Label
+                                <input
+                                  type="text"
+                                  placeholder="e.g. 1Ã¢â‚¬â€œ25 TPH"
+                                  value={cmsForm.stat2Label}
+                                  onChange={(e) => updateCmsField("stat2Label", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
+                                />
+                              </label>
+                              <label className="crm-cms-stat-field">
+                                Detail
+                                <input
+                                  type="text"
+                                  placeholder="e.g. Gold circuits"
+                                  value={cmsForm.stat2Detail}
+                                  onChange={(e) => updateCmsField("stat2Detail", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
+                                />
+                              </label>
                             </div>
                           </div>
 
                           <div className="rounded-2xl border border-black/[0.06] bg-[#F9F9FA] p-3 space-y-2">
                             <span className="text-[10px] font-bold text-[#86868B] uppercase tracking-wider">Stat 3</span>
-                            <div className="space-y-1.5">
-                              <input
-                                type="text"
-                                placeholder="Label (e.g. Wet & dry)"
-                                value={cmsForm.stat3Label}
-                                onChange={(e) => updateCmsField("stat3Label", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
-                              />
-                              <input
-                                type="text"
-                                placeholder="Detail (e.g. Plant hire)"
-                                value={cmsForm.stat3Detail}
-                                onChange={(e) => updateCmsField("stat3Detail", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
-                              />
+                            <div className="grid grid-cols-1 gap-2">
+                              <label className="crm-cms-stat-field">
+                                Label
+                                <input
+                                  type="text"
+                                  placeholder="e.g. Wet & dry"
+                                  value={cmsForm.stat3Label}
+                                  onChange={(e) => updateCmsField("stat3Label", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
+                                />
+                              </label>
+                              <label className="crm-cms-stat-field">
+                                Detail
+                                <input
+                                  type="text"
+                                  placeholder="e.g. Plant hire"
+                                  value={cmsForm.stat3Detail}
+                                  onChange={(e) => updateCmsField("stat3Detail", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
+                                />
+                              </label>
                             </div>
                           </div>
 
                           <div className="rounded-2xl border border-black/[0.06] bg-[#F9F9FA] p-3 space-y-2">
                             <span className="text-[10px] font-bold text-[#86868B] uppercase tracking-wider">Stat 4</span>
-                            <div className="space-y-1.5">
-                              <input
-                                type="text"
-                                placeholder="Label (e.g. 10 provinces)"
-                                value={cmsForm.stat4Label}
-                                onChange={(e) => updateCmsField("stat4Label", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
-                              />
-                              <input
-                                type="text"
-                                placeholder="Detail (e.g. Lowbed delivery)"
-                                value={cmsForm.stat4Detail}
-                                onChange={(e) => updateCmsField("stat4Detail", e.target.value)}
-                                className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
-                              />
+                            <div className="grid grid-cols-1 gap-2">
+                              <label className="crm-cms-stat-field">
+                                Label
+                                <input
+                                  type="text"
+                                  placeholder="e.g. 10 provinces"
+                                  value={cmsForm.stat4Label}
+                                  onChange={(e) => updateCmsField("stat4Label", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-semibold"
+                                />
+                              </label>
+                              <label className="crm-cms-stat-field">
+                                Detail
+                                <input
+                                  type="text"
+                                  placeholder="e.g. Lowbed delivery"
+                                  value={cmsForm.stat4Detail}
+                                  onChange={(e) => updateCmsField("stat4Detail", e.target.value)}
+                                  className="w-full h-8 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs text-[#6E6E73]"
+                                />
+                              </label>
                             </div>
                           </div>
                         </div>
